@@ -1,0 +1,163 @@
+name: k6 Performance Tests
+
+on:
+  deployment_status:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Base URL to test'
+        required: false
+        default: 'http://localhost:3000'
+      test_type:
+        description: 'k6 script to run'
+        type: choice
+        options: [smoke, load]
+        default: smoke
+
+permissions:
+  contents: read
+  deployments: read
+  pull-requests: write
+
+jobs:
+  # Runs against the live Vercel Preview once it finishes deploying.
+  # deployment_status only triggers workflows present on the default branch,
+  # so this job starts firing after this workflow is merged.
+  k6-vercel-preview:
+    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 smoke test
+        uses: grafana/run-k6-action@v1
+        with:
+          path: tests/performance/smoke.js
+          flags: --env BASE_URL=${{ github.event.deployment_status.target_url }} --summary-export=k6-summary.json
+
+      - name: Upload k6 summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summary-preview
+          path: k6-summary.json
+          if-no-files-found: ignore
+
+  # Fallback for pull requests and manual runs: build and smoke the app locally.
+  k6-local-build:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder-anon-key
+      SECRET: placeholder-secret
+      R2_ACCOUNT_ID: placeholder
+      R2_ACCESS_KEY_ID: placeholder
+      R2_SECRET_ACCESS_KEY: placeholder
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build
+
+      - name: Start server and wait for it
+        run: |
+          npm run start > /tmp/next.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:3000 > /dev/null; then
+              echo "Server is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/next.log
+          exit 1
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 test
+        uses: grafana/run-k6-action@v1
+        with:
+          path: tests/performance/${{ github.event.inputs.test_type || 'smoke' }}.js
+          flags: --env BASE_URL=${{ github.event.inputs.target_url || 'http://127.0.0.1:3000' }} --summary-export=k6-summary.json
+
+      - name: Upload k6 summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summary
+          path: k6-summary.json
+          if-no-files-found: ignore
+
+      - name: Publish k6 summary
+        if: always() && hashFiles('k6-summary.json') != ''
+        uses: actions/github-script@v7
+        env:
+          TEST_TYPE: ${{ github.event.inputs.test_type || 'smoke' }}
+        with:
+          script: |
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('k6-summary.json', 'utf8'));
+            const m = data.metrics;
+            const dur = m.http_req_duration || {};
+            const ms = (v) => (v === undefined ? 'n/a' : `${Number(v).toFixed(2)} ms`);
+            const checks = m.checks || { passes: 0, fails: 0 };
+            const total = checks.passes + checks.fails;
+            const failedRate = (m.http_req_failed && m.http_req_failed.value) || 0;
+
+            const rows = [
+              ['HTTP requests', String((m.http_reqs && m.http_reqs.count) || 0)],
+              ['Failed requests', `${(failedRate * 100).toFixed(2)}%`],
+              ['Duration avg', ms(dur.avg)],
+              ['Duration p90', ms(dur['p(90)'])],
+              ['Duration p95', ms(dur['p(95)'])],
+              ['Duration p99', ms(dur['p(99)'])],
+              ['Checks', `${checks.passes}/${total} passed`],
+            ];
+
+            const marker = '<!-- k6-performance-report -->';
+            const body = [
+              marker,
+              `### k6 ${process.env.TEST_TYPE} results`,
+              '',
+              '| Metric | Value |',
+              '| --- | --- |',
+              ...rows.map(([k, v]) => `| ${k} | ${v} |`),
+              '',
+              'Full report in the `k6-summary` artifact of this run.',
+            ].join('\n');
+
+            await core.summary.addRaw(body).write();
+
+            if (context.eventName === 'pull_request') {
+              const params = {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+              };
+              const { data: comments } = await github.rest.issues.listComments(params);
+              const existing = comments.find((c) => c.body && c.body.includes(marker));
+              if (existing) {
+                await github.rest.issues.updateComment({ ...params, comment_id: existing.id, body });
+              } else {
+                await github.rest.issues.createComment({ ...params, body });
+              }
+            }

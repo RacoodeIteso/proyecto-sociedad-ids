@@ -1,0 +1,10 @@
+# ZAP baseline rules — tab-separated: rule ID, action, rationale.
+# See https://www.zaproxy.org/docs/desktop/addons/scan-policies/
+#
+# 10055: Next.js ships inline bootstrap/hydration scripts and inline <style> tags,
+# so 'unsafe-inline' is required until a nonce-based CSP with dynamic rendering is adopted.
+10055	IGNORE	Next.js inline hydration scripts/styles require unsafe-inline (accepted risk)
+#
+# 10049: caching heuristic on per-user pages and 404 responses. Informational only,
+# no data is exposed; app pages are intentionally not cached.
+10049	IGNORE	Cacheability heuristic, pages are per-user and intentionally not cached
