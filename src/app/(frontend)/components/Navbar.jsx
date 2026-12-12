@@ -48,6 +48,7 @@ export default function Navbar() {
     { href: "/about", label: "About us" },
   ];
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refresh the stored session when the route changes
   useEffect(() => {
     const syncUser = () => {
       try {
@@ -101,6 +102,7 @@ export default function Navbar() {
     };
   }, [menuOpen, user]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: rebind the click-away handler when the route changes
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
