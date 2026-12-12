@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import { CalendarInput } from "../types/crud.types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { CalendarInput } from "../types/crud.types";
 import { CalendarRepository } from "../repositories/calendar.repository";
 import { BlogService } from "./blog.service";
 

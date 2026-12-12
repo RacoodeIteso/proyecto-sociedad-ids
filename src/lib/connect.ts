@@ -1,4 +1,4 @@
-import { type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   DatabaseUnavailableError,
   type DatabaseProvider,
@@ -20,12 +20,14 @@ class Database {
   status: string = Status.DISCONNECTED;
   private readonly provider: DatabaseProvider;
 
-  constructor(
+    // biome-ignore lint/correctness/noConstructorReturn: singleton constructor returns the existing instance
+    constructor(
     provider: DatabaseProvider = createDatabaseProvider()
   ) {
     this.provider = provider;
 
     if (Database.instance) {
+      // biome-ignore lint/correctness/noConstructorReturn: singleton constructor returns the existing instance
       return Database.instance;
     }
 

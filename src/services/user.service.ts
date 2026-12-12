@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import {
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
   UserInput,
   UserUpdateInput,
 } from "../types/crud.types";

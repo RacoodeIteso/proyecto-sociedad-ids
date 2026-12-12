@@ -1,4 +1,4 @@
-import { BlogInput, CommentInput, UserInput } from "../types/crud.types";
+import type { BlogInput, CommentInput, UserInput } from "../types/crud.types";
 import { ContentType, UserType } from "../types/enums";
 
 function isString(value: unknown): value is string {

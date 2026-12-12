@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import { ForumInput } from "../types/crud.types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ForumInput } from "../types/crud.types";
 import { ForumRepository } from "../repositories/forum.repository";
 import { CommentService } from "./comment.service";
 

@@ -2,7 +2,7 @@ import {
     createStorageProvider,
     type StorageProvider,
 } from '../factories/storage.factory';
-import { FileObject } from '../models/FileObject';
+import type { FileObject } from '../models/FileObject';
 
 export class FileService {
     constructor(

@@ -134,6 +134,7 @@ export default function ForumCommentCard({
                 )}
 
                 <svg
+                  aria-hidden="true"
                   viewBox="0 0 24 24"
                   className="w-5 h-5 transition-transform duration-200"
                   fill={isLiked ? accentColor : "none"}

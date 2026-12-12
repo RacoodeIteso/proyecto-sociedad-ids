@@ -111,7 +111,10 @@ export default function LandingPage() {
               href={card.href}
               className="group relative w-full max-w-[355px] h-[376px] bg-[#9FA1FF] rounded-[15px] flex flex-col items-center justify-between pt-9 overflow-hidden transition-transform duration-300 hover:-translate-y-1.5"
             >
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-20">
+              <svg
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full pointer-events-none z-20"
+              >
                 <rect
                   className="animate-dash-march transition-colors duration-200"
                   x="2"

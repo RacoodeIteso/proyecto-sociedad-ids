@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { SupabaseClient } from "@supabase/supabase-js";
+import { type NextRequest, NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseBlogInput } from "../dtos/crud.dto";
 import { BlogService } from "../services/blog.service";
 import { ForumService } from "../services/forum.service";

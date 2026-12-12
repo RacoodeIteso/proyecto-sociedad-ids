@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { SupabaseClient } from "@supabase/supabase-js";
+import { type NextRequest, NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { UserService } from "../services/user.service";
 import { UserType } from "../types/enums";
 import {

@@ -1,5 +1,5 @@
-import { Blog } from "./Blog";
-import { User } from "./User";
+import type { Blog } from "./Blog";
+import type { User } from "./User";
 
 export interface CalendarProperties {
   id: string;

@@ -95,6 +95,15 @@ export default function Blobatar({
     if (onClick) onClick(e);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleClick(e);
+    }
+  };
+
+  const isActionable = interactive || Boolean(onClick);
+
   const { palette, shape, eyeY, eyeStyle, tilt } = avatar;
 
   return (
@@ -106,6 +115,9 @@ export default function Blobatar({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       onClick={handleClick}
+      role={isActionable ? "button" : "img"}
+      tabIndex={isActionable ? 0 : undefined}
+      onKeyDown={isActionable ? handleKeyDown : undefined}
       style={{
         transform: squish
           ? `rotate(${tilt}deg) scale(1.14, 0.86)`

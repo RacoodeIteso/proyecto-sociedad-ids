@@ -16,7 +16,7 @@ function parseJwt(token) {
     const jsonPayload = decodeURIComponent(
       atob(base64)
         .split("")
-        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .map((c) => `%${(`00${c.charCodeAt(0).toString(16)}`).slice(-2)}`)
         .join("")
     );
     return JSON.parse(jsonPayload);
@@ -109,7 +109,7 @@ export default function Navbar() {
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [pathname]);
 
   const handleSignOut = async () => {
     try {
@@ -177,9 +177,11 @@ export default function Navbar() {
         >
           <div className="w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#9FA1FF]/40 to-transparent rounded-full" />
 
-          <div
+          <button
+            type="button"
             onClick={triggerPetJump}
-            className="racoode-pet-patrol absolute bottom-1 left-0 cursor-pointer"
+            aria-label="Haz que la mascota salte"
+            className="racoode-pet-patrol absolute bottom-1 left-0 cursor-pointer border-0 bg-transparent p-0"
           >
             <div
               onAnimationEnd={() => setPetJumping(false)}
@@ -199,7 +201,7 @@ export default function Navbar() {
                 <div className="w-5 h-1 rounded-full bg-black/45 blur-[1px] -mt-0.5" />
               </div>
             </div>
-          </div>
+          </button>
         </div>
 
         <Button href="#contact" variant="outline" size="sm">

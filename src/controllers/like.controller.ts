@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { LikeService } from "../services/like.service";
 import {
   databaseError,

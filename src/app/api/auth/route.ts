@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { AuthController } from "../../../controllers/auth.controller";
 import { authenticateRequest } from "../../../middlewares/auth.middleware";
 

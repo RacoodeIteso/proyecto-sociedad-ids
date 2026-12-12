@@ -2,7 +2,7 @@ import {
   createServerClient,
   type CookieOptions,
 } from "@supabase/ssr";
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 
 /**
  * Refreshes the Supabase session and synchronizes authentication cookies.

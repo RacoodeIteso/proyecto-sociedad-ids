@@ -1,4 +1,4 @@
-import { User } from "./User";
+import type { User } from "./User";
 
 /**
  * Data required to create a Comment entity.

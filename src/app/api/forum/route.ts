@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { withDatabase } from "../../../middlewares/database.middleware";
 import { authenticateRequest } from "../../../middlewares/auth.middleware";
 import { CommentRepository } from "../../../repositories/comment.repository";

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AuthenticatedUser } from "../middlewares/auth.middleware";
+import type { AuthenticatedUser } from "../middlewares/auth.middleware";
 import { AuthService } from "../services/auth.service";
 
 export class AuthController {

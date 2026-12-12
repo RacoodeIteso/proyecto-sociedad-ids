@@ -1,4 +1,4 @@
-import { ContentType } from "../types/enums";
+import type { ContentType } from "../types/enums";
 
 export interface BlogProperties {
   id: string;

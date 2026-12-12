@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import {
-  AuthenticatedUser,
+  type AuthenticatedUser,
   isAdministratorRole,
 } from "./auth.middleware";
 

@@ -1,6 +1,6 @@
 import jwt, {
-  JwtPayload,
-  SignOptions,
+  type JwtPayload,
+  type SignOptions,
 } from "jsonwebtoken";
 import configService from "./config.service";
 import { Logger } from "../logger/logger";

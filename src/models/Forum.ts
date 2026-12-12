@@ -1,5 +1,5 @@
-import { Blog, BlogProperties, } from "./Blog";
-import { Comment } from "./Comment";
+import { Blog, type BlogProperties, } from "./Blog";
+import type { Comment } from "./Comment";
 
 export interface ForumProperties extends BlogProperties {
   comments?: Comment[];

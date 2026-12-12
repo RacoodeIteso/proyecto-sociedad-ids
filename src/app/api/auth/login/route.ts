@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { withDatabase } from "../../../../middlewares/database.middleware";
 import { generateJWT } from "../../../../utils/jwt_generator";
 import { UserType } from "../../../../types/enums";

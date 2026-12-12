@@ -1,4 +1,4 @@
-import { AuthenticatedUser } from "../middlewares/auth.middleware";
+import type { AuthenticatedUser } from "../middlewares/auth.middleware";
 import { UserType } from "../types/enums";
 
 export class AuthService {

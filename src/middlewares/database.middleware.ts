@@ -1,8 +1,8 @@
-import {
+import type {
   NextRequest,
   NextResponse,
 } from "next/server";
-import { SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import database, {
   DatabaseUnavailableError,
 } from "../lib/connect";

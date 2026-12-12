@@ -223,11 +223,15 @@ export default function SettingsPage() {
             </div>
 
             <div className="flex-1 w-full space-y-3">
-              <label className="block text-sm font-medium text-[#FFFAEA]">
+              <label
+                htmlFor="blobatar-seed"
+                className="block text-sm font-medium text-[#FFFAEA]"
+              >
                 Semilla (Seed) de tu Blobatar
               </label>
               <div className="flex gap-2">
                 <Input
+                  id="blobatar-seed"
                   type="text"
                   value={seed}
                   onChange={(e) => {
@@ -303,10 +307,14 @@ export default function SettingsPage() {
               />
 
               <div>
-                <label className="block text-sm font-medium text-[#FFFAEA] mb-1.5">
+                <label
+                  htmlFor="admin-role"
+                  className="block text-sm font-medium text-[#FFFAEA] mb-1.5"
+                >
                   Rol
                 </label>
                 <select
+                  id="admin-role"
                   value={adminRole}
                   onChange={(e) => setAdminRole(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-[#FFFAEA]/10 border border-[#9FA1FF]/30 text-[#FFFAEA] focus:outline-none focus:border-[#9FA1FF] transition-colors"

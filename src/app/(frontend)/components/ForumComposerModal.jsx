@@ -56,14 +56,18 @@ export default function ForumComposerModal({
   return (
     <div
       className="fixed inset-0 z-50 bg-[#010736]/80 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onClose();
+      }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="forum-composer-title"
     >
       <div
         className="relative w-full max-w-2xl rounded-3xl bg-[#070E4A]/95 border border-[#9747FF]/60 p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.65)] font-sans"
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Botón cerrar */}
         <button
@@ -101,7 +105,6 @@ export default function ForumComposerModal({
 
         <form onSubmit={handleSubmit}>
           <textarea
-            autoFocus
             rows={7}
             value={content}
             onChange={(e) => setContent(e.target.value)}

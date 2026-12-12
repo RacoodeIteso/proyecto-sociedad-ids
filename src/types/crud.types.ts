@@ -1,4 +1,4 @@
-import { ContentType, UserType } from "./enums";
+import type { ContentType, UserType } from "./enums";
 
 export interface UserInput {
   id?: string;

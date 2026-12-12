@@ -1,9 +1,9 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import {
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
   BlogCreateInput,
   BlogUpdateInput,
 } from "../types/crud.types";
-import { ContentType } from "../types/enums";
+import type { ContentType } from "../types/enums";
 
 export class BlogRepository {
   static async create(

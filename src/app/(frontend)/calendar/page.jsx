@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { Lalezar, Jost } from "next/font/google";
 import MiniCalendar from "../components/MiniCalendar";
 import { apiFetch } from "../../../lib/api";
@@ -177,6 +177,7 @@ function CalendarContent() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className={`${lalezar.className} m-0 flex items-center gap-4 text-[32px] text-white`}>
             <button
+              type="button"
               className="cursor-pointer rounded-lg border-0 bg-transparent px-[10px] py-1 text-2xl text-white transition-colors duration-200 hover:bg-[rgba(87,35,100,0.3)]"
               onClick={() => changeMonth(-1)}
             >
@@ -184,6 +185,7 @@ function CalendarContent() {
             </button>
             <span>{MONTHS[currentDate.getMonth()]} {currentDate.getFullYear()}</span>
             <button
+              type="button"
               className="cursor-pointer rounded-lg border-0 bg-transparent px-[10px] py-1 text-2xl text-white transition-colors duration-200 hover:bg-[rgba(87,35,100,0.3)]"
               onClick={() => changeMonth(1)}
             >
@@ -195,6 +197,7 @@ function CalendarContent() {
             {["day", "week", "month"].map((mode) => (
               <button
                 key={mode}
+                type="button"
                 className={`cursor-pointer border-0 px-4 py-2 text-[13px] font-bold transition-all ${
                   viewMode === mode
                     ? "bg-[#9FA1FF] text-white"
@@ -222,6 +225,7 @@ function CalendarContent() {
               </div>
 
               <button
+                type="button"
                 className="cursor-pointer rounded-lg border-0 bg-transparent px-[10px] py-1 text-2xl text-white transition-colors duration-200 hover:bg-[rgba(87,35,100,0.3)]"
                 onClick={() => changePeriod(-1)}
               >
@@ -236,7 +240,8 @@ function CalendarContent() {
                   const isSelected = dateKey === formatDateKey(currentDate);
                   const dayName = DAYS_NAMES[(date.getDay() + 6) % 7];
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={dateKey}
                       onClick={() => setSelectedDate(date)}
                       className={`cursor-pointer rounded-xl border p-2 text-center text-[13px] text-white backdrop-blur-[10px] transition-all duration-200 ${
@@ -247,12 +252,13 @@ function CalendarContent() {
                     >
                       <div className="font-bold">{dayName}</div>
                       <div>{date.getDate()}</div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
 
               <button
+                type="button"
                 className="cursor-pointer rounded-lg border-0 bg-transparent px-[10px] py-1 text-2xl text-white transition-colors duration-200 hover:bg-[rgba(87,35,100,0.3)]"
                 onClick={() => changePeriod(1)}
               >
@@ -320,13 +326,14 @@ function CalendarContent() {
                 const dayEvents = events.filter((ev) => ev.date === dateKey);
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={dateKey}
                     onClick={() => {
                       setSelectedDate(date);
                       setViewMode("day");
                     }}
-                    className="flex min-h-[85px] cursor-pointer flex-col gap-1 rounded-[10px] border border-[rgba(159,161,255,0.3)] p-[6px] transition-colors duration-150 hover:bg-[rgba(87,35,100,0.3)]"
+                    className="flex min-h-[85px] cursor-pointer flex-col gap-1 rounded-[10px] border border-[rgba(159,161,255,0.3)] p-[6px] text-left transition-colors duration-150 hover:bg-[rgba(87,35,100,0.3)]"
                   >
                     <span className="text-[13px] font-bold text-white">
                       {date.getDate()}
@@ -342,7 +349,7 @@ function CalendarContent() {
                         </div>
                       );
                     })}
-                  </div>
+                  </button>
                 );
               })}
             </div>

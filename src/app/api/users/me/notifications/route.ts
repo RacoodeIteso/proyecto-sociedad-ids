@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { withDatabase } from "../../../../../middlewares/database.middleware";
 import { withAuthenticatedUser } from "../../../route.helpers";
 import { UserController } from "../../../../../controllers/user.controller";
