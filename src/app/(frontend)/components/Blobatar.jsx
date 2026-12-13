@@ -12,6 +12,7 @@ import {
   hashString,
 } from "../constants/blobatar.constants";
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export default function Blobatar({
   seed = "racoode-guest",
   size = 48,

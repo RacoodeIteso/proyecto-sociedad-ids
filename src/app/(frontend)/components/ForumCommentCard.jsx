@@ -22,6 +22,7 @@ const CHIP_PARTICLES = [
   { tx: "4px", ty: "-15px", size: 3 },
 ];
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export default function ForumCommentCard({
   comment,
   depth = 0,

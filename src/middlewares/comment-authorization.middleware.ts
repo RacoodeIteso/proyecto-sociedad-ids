@@ -7,7 +7,7 @@ import {
 /**
  * Authorizes a user to hide their own comment.
  *
- * - SRP: this function only checks comment ownership.
+ * - SRP: only checks comment ownership.
  *
  * - Extract Method: ownership and administrator authorization
  *   are represented by separate functions.

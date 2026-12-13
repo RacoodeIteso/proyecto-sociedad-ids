@@ -49,6 +49,7 @@ function formatSmartDate(dateString) {
   };
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export default function BlogCloseUpModal({
   post,
   onClose,

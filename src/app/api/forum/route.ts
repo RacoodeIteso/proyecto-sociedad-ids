@@ -59,6 +59,7 @@ async function ensureGeneralForumId(db: DbClient): Promise<string | null> {
   return blogId;
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 async function resolveAuthenticatedUserId(
   request: NextRequest,
   db: DbClient,
@@ -137,6 +138,7 @@ async function resolveAuthenticatedUserId(
   };
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export const GET = withDatabase(async (request: NextRequest, db) => {
   const forumId = await ensureGeneralForumId(db);
   if (!forumId) {

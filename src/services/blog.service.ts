@@ -14,6 +14,7 @@ import { MAX_IMAGES_PER_PUBLICATION } from "../middlewares/media.middleware";
 export class BlogService {
   static repository: BlogRepositoryPort = BlogRepository;
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   static async publishPost(
     db: SupabaseClient,
     input: BlogInput

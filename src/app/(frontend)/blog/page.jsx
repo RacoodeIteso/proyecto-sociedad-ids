@@ -131,6 +131,7 @@ export default function BlogPage() {
     imageUrlsText: "",
   });
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   async function reloadPosts() {
     try {
       const res = await fetch("/api/blog", {
@@ -182,6 +183,7 @@ export default function BlogPage() {
     }
   }
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   async function handleCreatePost(e) {
     e.preventDefault();
     setFormError("");

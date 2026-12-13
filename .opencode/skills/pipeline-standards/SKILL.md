@@ -1,6 +1,6 @@
 ---
 name: pipeline-standards
-description: Use when writing, reviewing or committing code in this repository. Keeps changes green across the Biome lint/format gate, TypeScript, Vitest coverage, k6 performance tests, OWASP ZAP, SonarQube and the commit convention workflow.
+description: Use when writing, reviewing or committing code in this repository. Keeps changes green across the Biome lint/format gate, ast-grep AI-slop rules, jscpd, TypeScript, Vitest coverage and property tests, Stryker mutation thresholds, k6 performance tests, OWASP ZAP, SonarQube and the commit convention workflow.
 ---
 
 # Pipeline standards
@@ -11,8 +11,13 @@ Run the same checks CI runs before opening a pull request:
 npm run lint        # Biome (biome ci)
 npm run typecheck   # tsc --noEmit
 npm run test:coverage
+npm run lint:slop   # ast-grep rules + jscpd duplication budget
+npm run test:mutation
 npm run build
 ```
+
+`npm run qa:gate` chains the lint, typecheck, slop, coverage and mutation gates
+exactly as `.github/workflows/qa-gate.yml` does in CI.
 
 After changing routes or startup behavior, also run the k6 smoke test:
 
@@ -27,6 +32,8 @@ npm run perf:smoke
 - Fix the reported rule instead of disabling it. A suppression must sit on the reported line and explain why:
   `// biome-ignore lint/a11y/useSemanticElements: full-screen backdrop closes the modal`
 - Keep `recommended` rules on. `noArrayIndexKey` is intentionally off because decorative lists use index keys.
+- These rules are promoted to `error`: `noExcessiveCognitiveComplexity` (max 15), `noUselessCatch`, `noUselessCatchBinding`, `noUselessRename`, `noUselessUndefinedInitialization`, `noUnreachable`, `noUnusedImports`, `noUnusedVariables`, `noExplicitAny`, `noUnusedExpressions`.
+- Legacy functions above the complexity limit carry a `// biome-ignore lint/complexity/noExcessiveCognitiveComplexity` line. Split them before adding features; do not raise the limit.
 - Formatting and import sorting are not enforced yet; do not reorder unrelated imports in a feature PR.
 
 ## TypeScript and React
@@ -36,10 +43,23 @@ npm run perf:smoke
 - Give every interactive SVG an accessible name (`aria-label`) and decorative SVG `aria-hidden="true"`.
 - Do not remove accessibility affordances (`aria-*`, labels, focus handling) to satisfy a test.
 
+## AI slop detection (ast-grep and jscpd)
+
+- `sgconfig.yml` loads `rules/ai-slop/*.yml`. Every rule is `severity: error`: empty catches, catch blocks that only rethrow or log, `as any` / `as unknown as T`, narrative LLM-style comments, and `TODO`/`FIXME` without `#123` or a URL.
+- To accept an intentional case, put `// ast-grep-ignore: <rule-id>` on the line above the match with a reason in the surrounding comment. Do not rewrite the rule to allow it globally.
+- `.jscpd.json` fails above 5% duplicated lines in `src` (50 tokens minimum). Extract the shared helper instead of raising the threshold.
+
+## Mutation testing (Stryker)
+
+- `stryker.config.mjs` mutates `src/utils/**` and `src/lib/api.js` with the Vitest runner. The gate fails below a 50% mutation score, warns below 60 and is green from 80.
+- Incremental state lives in `reports/stryker/` (git-ignored, cached in CI). Delete it only when the mutation baseline looks stale.
+- A surviving mutant means a weak or missing assertion: add a real test, never exclude the file to get green.
+
 ## Tests
 
 - Put unit tests in `tests/unit/` as `*.test.{js,ts}`. Mock network and browser globals with `vi.stubGlobal`.
 - Pure logic, parsers and calculations need a test. UI and routes are covered by the k6 and ZAP pipelines, not unit tests.
+- Prefer property-based tests with `fast-check` (`tests/unit/property/`) for parsers, encoders and round-trips: assert invariants over generated data instead of hard-coding one example.
 - Coverage gate: 80% lines, functions, branches and statements for `src/utils/**` and `src/lib/api.js`. Raise the scope when adding tested modules.
 
 ## Performance (k6)

@@ -23,6 +23,7 @@ export default function SettingsPage() {
   useEffect(() => {
     let active = true;
 
+    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
     const loadProfile = async () => {
       // 1. Caché local tras montar en el cliente
       try {
@@ -35,7 +36,7 @@ export default function SettingsPage() {
           setNotificationsEnabled(Boolean(parsed.notificationsEnabled));
         }
       } catch {
-        // Ignorar errores de parseo
+        setUser(null);
       }
 
       // 2. Sincroniza con Supabase
@@ -66,6 +67,7 @@ export default function SettingsPage() {
     setStatusMsg({ type: "", text: "" });
   };
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);

@@ -12,6 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run --incremental",
+    "lint:slop": "ast-grep scan && jscpd src --config .jscpd.json",
+    "qa:gate": "npm run lint && npm run typecheck && npm run lint:slop && npm run test:coverage && npm run test:mutation",
     "perf:smoke": "k6 run --summary-export=k6-summary.json tests/performance/smoke.js",
     "perf:load": "k6 run --summary-export=k6-summary.json tests/performance/load.js"
   },
@@ -28,7 +31,10 @@
     "react-icons": "^5.7.0"
   },
   "devDependencies": {
+    "@ast-grep/cli": "^0.51.4",
     "@biomejs/biome": "2.6.11",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@tailwindcss/turbopack": "^4",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
@@ -36,6 +42,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "^4.11.0",
+    "jscpd": "^5.4.3",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "5.1.2"

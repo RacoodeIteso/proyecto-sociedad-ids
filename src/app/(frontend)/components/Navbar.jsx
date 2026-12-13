@@ -25,6 +25,7 @@ function parseJwt(token) {
   }
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();

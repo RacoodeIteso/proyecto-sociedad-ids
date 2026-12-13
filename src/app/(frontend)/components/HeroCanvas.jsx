@@ -51,6 +51,7 @@ export default function HeroCanvas() {
       radius: Math.random() * 2.2 + 1.2,
     }));
 
+    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 

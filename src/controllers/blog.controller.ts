@@ -28,6 +28,7 @@ export class BlogController {
     if (result.error) return databaseError(result.error, "Could not publish the post.");
 
     // Best effort: notify subscribed users about the new publication.
+    // ast-grep-ignore: no-empty-catch
     try {
       await NotificationService.notifyNewPublication(db, result.data);
     } catch {
@@ -99,6 +100,7 @@ export class BlogController {
 
   static async listPosts(_request: NextRequest, db: SupabaseClient) {
     // Best effort: forum posts expire at the end of their semester.
+    // ast-grep-ignore: no-empty-catch
     try {
       await ForumService.cleanupExpired(db);
     } catch {

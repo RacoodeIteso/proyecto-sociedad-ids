@@ -1,0 +1,6 @@
+id: no-console-only-catch
+language: Tsx
+severity: error
+message: Catch block only logs to the console. Surface the error or fall back to a real handler.
+rule:
+  pattern: try { $$$BODY } catch ($ERR) { console.$METHOD($$$ARGS); }

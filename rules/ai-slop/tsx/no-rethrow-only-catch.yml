@@ -1,0 +1,6 @@
+id: no-rethrow-only-catch
+language: Tsx
+severity: error
+message: Catch block only rethrows the same error. Remove the try/catch or add real handling.
+rule:
+  pattern: try { $$$BODY } catch ($ERR) { throw $ERR; }

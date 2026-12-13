@@ -1,0 +1,7 @@
+id: no-llm-comment
+language: Tsx
+severity: error
+message: Narrative LLM-style comment. Keep only comments that explain non-obvious intent.
+rule:
+  kind: comment
+  regex: (?i)(here is|updated to|note that|this function|this code|let us|let's)
