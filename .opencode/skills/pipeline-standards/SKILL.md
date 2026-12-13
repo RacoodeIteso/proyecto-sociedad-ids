@@ -1,6 +1,6 @@
 ---
 name: pipeline-standards
-description: Use when writing, reviewing or committing code in this repository. Keeps changes green across the Biome lint/format gate, TypeScript, Vitest coverage, k6 performance tests, OWASP ZAP and the commit convention workflow.
+description: Use when writing, reviewing or committing code in this repository. Keeps changes green across the Biome lint/format gate, TypeScript, Vitest coverage, k6 performance tests, OWASP ZAP, SonarQube and the commit convention workflow.
 ---
 
 # Pipeline standards
@@ -52,6 +52,13 @@ npm run perf:smoke
 - The baseline scan fails on High or Medium alerts. Do not ignore a rule to get a green build; fix the finding.
 - Add an entry to `.zap/rules.tsv` only for a documented, accepted risk, with a one-line rationale.
 
+## SonarQube
+
+- `.github/workflows/sonarqube.yml` runs `npm run test:coverage` and scans with `sonar-project.properties`.
+- The scan is skipped with a notice until the repository defines `SONAR_TOKEN`; do not add a fake token or hard-code credentials.
+- Keep `sonar.projectKey` and `sonar.organization` aligned with the SonarCloud project.
+- Treat new SonarQube bug, vulnerability and code-smell findings on changed code as review blockers.
+
 ## Build and environment
 
 - Required build variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SECRET`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`.
@@ -77,4 +84,9 @@ Issue: #123
 - `Issue:` is optional; when present it must be `#123` or a URL.
 - The pull request title follows the same `TYPE: title` format.
 
-Do not add SonarQube workflows or configuration to this repository.
+## Commit hygiene inside a pull request
+
+- Keep one commit for fixes inside an open PR: amend it and force-push with `git push --force-with-lease`.
+- Create a second commit only for a distinct, sizeable change; do not split work into many tiny commits.
+- Do not create separate commits for test-only or derivative follow-ups. Fold them into the change they belong to, or leave them out and update this skill instead.
+- Rebase or amend before requesting review so the PR history stays clean.
