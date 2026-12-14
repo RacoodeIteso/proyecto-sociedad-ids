@@ -88,7 +88,10 @@ export class CommentService {
     db: SupabaseClient,
     commentId: string
   ) {
-    return CommentRepository.delete(db, commentId);
+    // Soft delete: comments are hidden, never removed from the database.
+    return CommentRepository.update(db, commentId, {
+      isHiddenByAuthor: true,
+    });
   }
 
   static async update(

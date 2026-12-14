@@ -81,16 +81,6 @@ export class BlogRepository {
       .single();
   }
 
-  static async delete(
-    db: SupabaseClient,
-    blogId: string
-  ) {
-    return db
-      .from("Blog")
-      .delete()
-      .eq("id", blogId);
-  }
-
     static async updateViewCount(
     db: SupabaseClient,
     blogId: string,
@@ -111,6 +101,5 @@ export interface BlogRepositoryPort {
   findVisible: typeof BlogRepository.findVisible;
   update: typeof BlogRepository.update;
   setVisibility: typeof BlogRepository.setVisibility;
-  delete: typeof BlogRepository.delete;
   updateViewCount: typeof BlogRepository.updateViewCount;
 }

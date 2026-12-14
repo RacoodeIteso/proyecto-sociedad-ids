@@ -7,11 +7,6 @@ const GENERAL_FORUM_TITLE = "__RACOODE_GENERAL_FORUM__";
 
 type DbClient = Parameters<typeof CommentRepository.findByForum>[0];
 
-interface AuthBodyCandidate {
-  authorId?: string | null;
-  authorEmail?: string | null;
-}
-
 interface ForumCommentRecord {
   id: string | number;
   authorId: string | number;
@@ -20,17 +15,14 @@ interface ForumCommentRecord {
 }
 
 async function ensureGeneralForumId(db: DbClient): Promise<string | null> {
-  const { data: existingForums } = await db
-    .from("Forum")
-    .select("blogId")
-    .limit(1);
+  const { data: existingForum } = await db
+    .from("Blog")
+    .select("id")
+    .eq("title", GENERAL_FORUM_TITLE)
+    .maybeSingle();
 
-  if (
-    Array.isArray(existingForums) &&
-    existingForums.length > 0 &&
-    existingForums[0]?.blogId
-  ) {
-    return String(existingForums[0].blogId);
+  if (existingForum?.id) {
+    return String(existingForum.id);
   }
 
   const blogId = crypto.randomUUID();
@@ -62,8 +54,7 @@ async function ensureGeneralForumId(db: DbClient): Promise<string | null> {
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 async function resolveAuthenticatedUserId(
   request: NextRequest,
-  db: DbClient,
-  body?: AuthBodyCandidate | null
+  db: DbClient
 ): Promise<{ userId: string } | { error: string; status: number }> {
   // 1. JWT propio del backend
   const localAuth = authenticateRequest(request);
@@ -106,32 +97,6 @@ async function resolveAuthenticatedUserId(
     }
   }
 
-  // 3. Respaldo por ID o email validado en la tabla User
-  const candidateId = body?.authorId ? String(body.authorId).trim() : "";
-  const candidateEmail = body?.authorEmail ? String(body.authorEmail).trim() : "";
-
-  if (candidateId) {
-    const { data: userRow } = await db
-      .from("User")
-      .select("id")
-      .eq("id", candidateId)
-      .maybeSingle();
-    if (userRow?.id) {
-      return { userId: String(userRow.id) };
-    }
-  }
-
-  if (candidateEmail) {
-    const { data: userRow } = await db
-      .from("User")
-      .select("id")
-      .eq("email", candidateEmail)
-      .maybeSingle();
-    if (userRow?.id) {
-      return { userId: String(userRow.id) };
-    }
-  }
-
   return {
     error: "Debes iniciar sesión con una cuenta válida para realizar esta acción.",
     status: 401,
@@ -164,12 +129,7 @@ export const GET = withDatabase(async (request: NextRequest, db) => {
   );
 
   // Resolver usuario actual para traer sus likes reales desde la tabla Like
-  const queryUserId = request.nextUrl.searchParams.get("userId");
-  const queryUserEmail = request.nextUrl.searchParams.get("userEmail");
-  const authResult = await resolveAuthenticatedUserId(request, db, {
-    authorId: queryUserId,
-    authorEmail: queryUserEmail,
-  });
+  const authResult = await resolveAuthenticatedUserId(request, db);
 
   const likedCommentIds = new Set<string>();
   if (!("error" in authResult) && rawComments.length > 0) {
@@ -193,13 +153,13 @@ export const GET = withDatabase(async (request: NextRequest, db) => {
 
   const usersMap = new Map<
     string,
-    { username?: string; name?: string; email?: string }
+    { username?: string; name?: string }
   >();
 
   if (authorIds.length > 0) {
     const { data: users } = await db
       .from("User")
-      .select("id, username, name, email")
+      .select("id, username, name")
       .in("id", authorIds);
 
     if (Array.isArray(users)) {
@@ -214,11 +174,9 @@ export const GET = withDatabase(async (request: NextRequest, db) => {
     const authorName =
       author?.username ||
       author?.name ||
-      (author?.email
-        ? author.email.split("@")[0]
-        : `Usuario_${String(c.authorId).slice(0, 6)}`);
+      `Usuario_${String(c.authorId).slice(0, 6)}`;
 
-    const authorSeed = author?.email || author?.username || authorName;
+    const authorSeed = author?.username || author?.name || authorName;
 
     return {
       ...c,
@@ -238,7 +196,7 @@ export const GET = withDatabase(async (request: NextRequest, db) => {
 export const POST = withDatabase(async (request: NextRequest, db) => {
   const body = await request.json().catch(() => null);
 
-  const authResult = await resolveAuthenticatedUserId(request, db, body);
+  const authResult = await resolveAuthenticatedUserId(request, db);
   if ("error" in authResult) {
     return NextResponse.json(
       { success: false, error: authResult.error },
@@ -306,7 +264,7 @@ export const POST = withDatabase(async (request: NextRequest, db) => {
 export const PATCH = withDatabase(async (request: NextRequest, db) => {
   const body = await request.json().catch(() => null);
 
-  const authResult = await resolveAuthenticatedUserId(request, db, body);
+  const authResult = await resolveAuthenticatedUserId(request, db);
   if ("error" in authResult) {
     return NextResponse.json(
       { success: false, error: authResult.error },

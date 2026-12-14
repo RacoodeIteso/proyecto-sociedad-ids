@@ -46,10 +46,13 @@ export class ForumRepository {
     db: SupabaseClient,
     blogId: string
   ) {
+    // Soft delete: the forum's publication is hidden, not removed.
     return db
-      .from("Forum")
-      .delete()
-      .eq("blogId", blogId);
+      .from("Blog")
+      .update({ isVisible: false })
+      .eq("id", blogId)
+      .select()
+      .single();
   }
 
   static async deleteExpiredForums(
@@ -58,9 +61,10 @@ export class ForumRepository {
       .toISOString()
       .slice(0, 10)
   ) {
+    // Soft delete: expired forums are hidden instead of deleted.
     return db
       .from("Blog")
-      .delete()
+      .update({ isVisible: false })
       .eq("publicationType", ContentType.FORUM)
       .not("expirationDate", "is", null)
       .lte("expirationDate", today)

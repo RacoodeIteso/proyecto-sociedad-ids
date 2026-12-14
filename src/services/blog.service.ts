@@ -154,7 +154,8 @@ export class BlogService {
     db: SupabaseClient,
     blogId: string
   ) {
-    return BlogService.repository.delete(db, blogId);
+    // Soft delete: content is hidden, never removed from the database.
+    return BlogService.repository.setVisibility(db, blogId, false);
   }
 
     static async registerView(

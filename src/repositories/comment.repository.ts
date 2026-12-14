@@ -53,14 +53,4 @@ export class CommentRepository {
       .select()
       .single();
   }
-
-  static async delete(
-    db: SupabaseClient,
-    commentId: string
-  ) {
-    return db
-      .from("Comment")
-      .delete()
-      .eq("id", commentId);
-  }
 }

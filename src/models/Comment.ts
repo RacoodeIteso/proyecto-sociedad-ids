@@ -75,7 +75,7 @@ export class Comment {
   }
 
   public deleteComment(): boolean {
-    this.isHiddenByAuthor = false;
+    this.isHiddenByAuthor = true;
     return true;
   }
 

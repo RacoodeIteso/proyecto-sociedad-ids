@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { withDatabase } from "../../../../../middlewares/database.middleware";
 import { withAuthenticatedUser } from "../../../route.helpers";
 import { CommentController } from "../../../../../controllers/comment.controller";
@@ -18,7 +18,15 @@ export async function POST(request: NextRequest, context: Context) {
           ? (body as { reply: Record<string, unknown> }).reply
           : (body as Record<string, unknown> | null);
 
-      if (!reply) return CommentController.publishComment(currentRequest, db);
+      if (!reply) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "El cuerpo debe incluir una respuesta válida.",
+          },
+          { status: 400 }
+        );
+      }
 
       const payload = new NextRequest(currentRequest.url, {
         method: "POST",
