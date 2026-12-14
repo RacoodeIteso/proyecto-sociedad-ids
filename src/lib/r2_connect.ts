@@ -7,7 +7,7 @@ import {
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import type { StorageProvider } from '../factories/storage.factory'
-import type { FileObject } from '../models/FileObject'
+import type { FileObject } from '../types/file.types'
 import { Logger } from '../logger/logger'
 
 const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID!

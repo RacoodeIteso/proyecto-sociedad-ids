@@ -31,14 +31,14 @@ mi-proyecto/
 │   │   └── user.service.ts
 │   ├── repositories/       # Consultas directas a la Base de Datos
 │   │   └── user.repository.ts
-│   ├── models/             # Esquemas/Modelos de ORM (Prisma, Mongoose)
-│   ├── dtos/               # Objetos de transferencia de datos / Validaciones (Zod)
-│   ├── routes/             # (Opcional) Definición de rutas y middlewares por grupo de endpoints
+│   ├── dtos/               # Objetos de transferencia de datos / Validaciones
+│   ├── factories/          # Creación de clientes (base de datos, almacenamiento)
 │   ├── lib/                # Inicialización de clientes (DB, Auth, etc.)
-│   ├── logger/             # Configuración de logs (Pino, Winston)
+│   ├── logger/             # Configuración de logs
+│   ├── middlewares/        # Autenticación, errores y conexión a la base de datos
 │   ├── types/              # Interfaces y tipos globales de TypeScript
 │   ├── utils/              # Funciones helper puras
-│   └── middleware.ts       # OBLIGATORIO: Middleware oficial en la raíz de src/
+│   └── constants.ts        # Constantes compartidas
 ├── next.config.ts
 ├── package.json
 └── tsconfig.json

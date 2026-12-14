@@ -52,26 +52,4 @@ export class NotificationRepository {
         ascending: false,
       });
   }
-
-  static async markAsRead(
-    db: SupabaseClient,
-    notificationId: string
-  ) {
-    return db
-      .from("Notification")
-      .update({ isRead: true })
-      .eq("id", notificationId)
-      .select()
-      .single();
-  }
-
-  static async delete(
-    db: SupabaseClient,
-    notificationId: string
-  ) {
-    return db
-      .from("Notification")
-      .delete()
-      .eq("id", notificationId);
-  }
 }

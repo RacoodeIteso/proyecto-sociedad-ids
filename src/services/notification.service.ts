@@ -71,14 +71,4 @@ export class NotificationService {
       recipientId
     );
   }
-
-  static async markAsRead(
-    db: SupabaseClient,
-    notificationId: string
-  ) {
-    return NotificationRepository.markAsRead(
-      db,
-      notificationId
-    );
-  }
 }

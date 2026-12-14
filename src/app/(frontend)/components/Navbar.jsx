@@ -9,22 +9,6 @@ import { apiFetch } from "../../../lib/api";
 import Blobatar from "./Blobatar";
 import Button from "./ui/Button";
 
-function parseJwt(token) {
-  try {
-    const base64Url = token.split(".")[1];
-    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-    const jsonPayload = decodeURIComponent(
-      atob(base64)
-        .split("")
-        .map((c) => `%${(`00${c.charCodeAt(0).toString(16)}`).slice(-2)}`)
-        .join("")
-    );
-    return JSON.parse(jsonPayload);
-  } catch {
-    return null;
-  }
-}
-
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export default function Navbar() {
   const pathname = usePathname();
@@ -54,16 +38,8 @@ export default function Navbar() {
     const syncUser = () => {
       try {
         const rawUser = localStorage.getItem("currentUser");
-        const token = localStorage.getItem("accessToken");
-
         const parsedUser = rawUser ? JSON.parse(rawUser) : null;
-        const decodedToken = token ? parseJwt(token) : null;
-
-        if (parsedUser || decodedToken) {
-          setUser({ ...(decodedToken || {}), ...(parsedUser || {}) });
-        } else {
-          setUser(null);
-        }
+        setUser(parsedUser);
       } catch {
         setUser(null);
       }
@@ -81,12 +57,9 @@ export default function Navbar() {
   useEffect(() => {
     if (!menuOpen || !user) return;
 
-    const uid = user.id || user.sub || user.userId;
-    if (!uid) return;
-
     let active = true;
 
-    apiFetch(`/api/notifications?userId=${encodeURIComponent(String(uid))}`, {
+    apiFetch("/api/notifications", {
       method: "GET",
     })
       .then((json) => {
@@ -118,7 +91,6 @@ export default function Navbar() {
     try {
       await apiFetch("/api/auth/logout", { method: "POST" });
     } finally {
-      localStorage.removeItem("accessToken");
       localStorage.removeItem("currentUser");
       window.dispatchEvent(new Event("auth-change"));
       setUser(null);

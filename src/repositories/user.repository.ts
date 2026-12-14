@@ -1,30 +1,29 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type {
-  UserInput,
-  UserUpdateInput,
-} from "../types/crud.types";
+import type { UserUpdateInput } from "../types/crud.types";
+
+const USER_COLUMNS =
+  "id, name, username, email, externalAuthProvider, type, notificationsEnabled, seed";
 
 export class UserRepository {
-  static async create(
-    db: SupabaseClient,
-    user: Required<UserInput>
-  ) {
-    return db
-      .from("User")
-      .insert(user)
-      .select()
-      .single();
-  }
-
   static async findById(
     db: SupabaseClient,
     userId: string
   ) {
     return db
       .from("User")
-      .select("*")
+      .select(USER_COLUMNS)
       .eq("id", userId)
       .maybeSingle();
+  }
+
+  static async findByIds(
+    db: SupabaseClient,
+    userIds: string[]
+  ) {
+    return db
+      .from("User")
+      .select("id, username, name")
+      .in("id", userIds);
   }
 
   static async update(
@@ -36,24 +35,13 @@ export class UserRepository {
       .from("User")
       .update(changes)
       .eq("id", userId)
-      .select()
+      .select(USER_COLUMNS)
       .single();
-  }
-
-  static async delete(
-    db: SupabaseClient,
-    userId: string
-  ) {
-    return db
-      .from("User")
-      .delete()
-      .eq("id", userId);
   }
 }
 
 export interface UserRepositoryPort {
-  create: typeof UserRepository.create;
   findById: typeof UserRepository.findById;
+  findByIds: typeof UserRepository.findByIds;
   update: typeof UserRepository.update;
-  delete: typeof UserRepository.delete;
 }

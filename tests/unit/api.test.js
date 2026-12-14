@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { apiFetch } from "../../src/lib/api";
 
 function jsonResponse(body, ok = true) {
@@ -9,19 +9,12 @@ function jsonResponse(body, ok = true) {
 }
 
 describe("apiFetch", () => {
-  beforeEach(() => {
-    vi.stubGlobal("window", {});
-    vi.stubGlobal("localStorage", {
-      getItem: vi.fn(() => "stored-token"),
-    });
-  });
-
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  it("returns the parsed body and sends the stored token", async () => {
+  it("sends cookies and JSON headers, never a bearer token", async () => {
     const fetchMock = vi.fn(() => jsonResponse({ success: true }));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -30,11 +23,26 @@ describe("apiFetch", () => {
       "/api/test",
       expect.objectContaining({
         headers: expect.objectContaining({
-          Authorization: "Bearer stored-token",
+          "Content-Type": "application/json",
         }),
         credentials: "include",
       })
     );
+    expect(fetchMock.mock.calls[0][1].headers).not.toHaveProperty(
+      "Authorization"
+    );
+  });
+
+  it("keeps caller headers", async () => {
+    const fetchMock = vi.fn(() => jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await apiFetch("/api/test", { headers: { "X-Request": "1" } });
+
+    expect(fetchMock.mock.calls[0][1].headers).toEqual({
+      "Content-Type": "application/json",
+      "X-Request": "1",
+    });
   });
 
   it("returns the API error message when the response is not ok", async () => {
@@ -65,17 +73,5 @@ describe("apiFetch", () => {
       success: false,
       error: "offline",
     });
-  });
-
-  it("omits the Authorization header when there is no token", async () => {
-    localStorage.getItem.mockReturnValue(null);
-    const fetchMock = vi.fn(() => jsonResponse({ ok: true }));
-    vi.stubGlobal("fetch", fetchMock);
-
-    await apiFetch("/api/test");
-
-    expect(fetchMock.mock.calls[0][1].headers).not.toHaveProperty(
-      "Authorization"
-    );
   });
 });

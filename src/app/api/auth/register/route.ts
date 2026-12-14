@@ -78,7 +78,7 @@ export const POST = withDatabase(async (request: NextRequest, db) => {
 
     const response = NextResponse.json({
       success: true,
-      data: { token, user: newUser },
+      data: { user: newUser },
     });
 
     response.cookies.set("token", token, {

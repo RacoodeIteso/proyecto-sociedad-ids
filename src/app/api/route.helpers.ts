@@ -4,7 +4,6 @@ import {
   requireAdministrator,
   type AuthenticatedUser,
 } from "../../middlewares/auth.middleware";
-import { ApiError, handleApiError } from "../../middlewares/error.middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 type DatabaseRoute = (
@@ -44,12 +43,4 @@ export function withAdministrator(
 
     return handler(request, db);
   };
-}
-
-export function routeError(error: unknown): NextResponse {
-  return handleApiError(
-    error instanceof Error
-      ? error
-      : new ApiError("Unexpected route error.")
-  );
 }

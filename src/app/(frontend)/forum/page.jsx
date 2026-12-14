@@ -7,40 +7,11 @@ import ForumCommentCard from "../components/ForumCommentCard";
 import ForumComposerModal from "../components/ForumComposerModal";
 import Alert from "../components/ui/Alert";
 
-function parseJwt(token) {
-  try {
-    const base64Url = token.split(".")[1];
-    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-    const jsonPayload = decodeURIComponent(
-      atob(base64)
-        .split("")
-        .map((c) => `%${(`00${c.charCodeAt(0).toString(16)}`).slice(-2)}`)
-        .join("")
-    );
-    return JSON.parse(jsonPayload);
-  } catch {
-    return null;
-  }
-}
-
 function getAuthenticatedUser() {
   if (typeof window === "undefined") return null;
   try {
     const rawUser = localStorage.getItem("currentUser");
-    const token =
-      localStorage.getItem("accessToken") ||
-      localStorage.getItem("token") ||
-      null;
-
-    const parsedUser = rawUser ? JSON.parse(rawUser) : null;
-    const decodedToken = token ? parseJwt(token) : null;
-
-    if (!parsedUser && !decodedToken) return null;
-    return {
-      ...(decodedToken || {}),
-      ...(parsedUser || {}),
-      token,
-    };
+    return rawUser ? JSON.parse(rawUser) : null;
   } catch {
     return null;
   }
@@ -244,11 +215,7 @@ export default function ForumPage() {
 
     const json = await apiFetch("/api/forum", {
       method: "PATCH",
-      body: JSON.stringify({
-        commentId,
-        authorId: user.id || user.sub || user.userId || null,
-        authorEmail: user.email || null,
-      }),
+      body: JSON.stringify({ commentId }),
     });
 
     if (!json?.success) {
@@ -302,8 +269,6 @@ export default function ForumPage() {
         forumId,
         content,
         parentCommentId: parentId,
-        authorId: user.id || user.sub || user.userId || null,
-        authorEmail: user.email || null,
       }),
     });
 

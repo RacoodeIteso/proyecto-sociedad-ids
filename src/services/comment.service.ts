@@ -50,6 +50,13 @@ export class CommentService {
     return CommentRepository.findByForum(db, forumId);
   }
 
+  static async findById(
+    db: SupabaseClient,
+    commentId: string
+  ) {
+    return CommentRepository.findById(db, commentId);
+  }
+
   static async hideComment(
     db: SupabaseClient,
     commentId: string

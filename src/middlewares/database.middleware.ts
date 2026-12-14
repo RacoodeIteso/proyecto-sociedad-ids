@@ -1,11 +1,9 @@
-import type {
-  NextRequest,
-  NextResponse,
-} from "next/server";
+import type { NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import database, {
+import {
   DatabaseUnavailableError,
-} from "../lib/connect";
+  SupabaseDatabaseProvider,
+} from "../factories/database.factory";
 import {
   ApiError,
   handleApiError,
@@ -14,21 +12,18 @@ import {
 type DatabaseHandler = (
   request: NextRequest,
   supabase: SupabaseClient
-) => Promise<NextResponse>;
+) => Promise<Response>;
+
+const database = new SupabaseDatabaseProvider();
 
 export function withDatabase(
   handler: DatabaseHandler
-): (
-  request: NextRequest
-) => Promise<NextResponse> {
-  return async (
-    request: NextRequest
-  ): Promise<NextResponse> => {
+): (request: NextRequest) => Promise<Response> {
+  return async (request: NextRequest): Promise<Response> => {
     let supabase: SupabaseClient;
 
     try {
       supabase = await database.connect();
-      await database.checkConnection(supabase);
     } catch (error: unknown) {
       if (error instanceof DatabaseUnavailableError) {
         return handleApiError(

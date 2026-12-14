@@ -9,7 +9,7 @@ import {
   type BlogRepositoryPort,
 } from "../repositories/blog.repository";
 import { CalendarRepository } from "../repositories/calendar.repository";
-import { MAX_IMAGES_PER_PUBLICATION } from "../middlewares/media.middleware";
+import { MAX_IMAGES_PER_PUBLICATION } from "../constants";
 
 export class BlogService {
   static repository: BlogRepositoryPort = BlogRepository;
@@ -136,17 +136,6 @@ export class BlogService {
       db,
       blogId,
       false
-    );
-  }
-
-  static async publish(
-    db: SupabaseClient,
-    blogId: string
-  ) {
-    return BlogService.repository.setVisibility(
-      db,
-      blogId,
-      true
     );
   }
 

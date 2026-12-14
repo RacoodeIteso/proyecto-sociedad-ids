@@ -5,24 +5,16 @@ import {
 } from "./auth.middleware";
 
 /**
- * Authorizes a user to hide their own comment.
- *
- * - SRP: only checks comment ownership.
- *
- * - Extract Method: ownership and administrator authorization
- *   are represented by separate functions.
+ * Allows hiding a comment to its author or to an administrator.
  */
-export function authorizeCommentOwner(
+export function authorizeCommentHide(
   authenticatedUser: AuthenticatedUser,
   commentAuthorId: string | number
 ): NextResponse | null {
-  const authenticatedUserId = String(
-    authenticatedUser.id
-  );
+  const isOwner =
+    String(authenticatedUser.id) === String(commentAuthorId);
 
-  const ownerId = String(commentAuthorId);
-
-  if (authenticatedUserId === ownerId) {
+  if (isOwner || isAdministratorRole(authenticatedUser.role)) {
     return null;
   }
 
@@ -30,24 +22,7 @@ export function authorizeCommentOwner(
     {
       error: "Forbidden",
       message:
-        "Solo puedes ocultar tus propios comentarios.",
-    },
-    { status: 403 }
-  );
-}
-
-export function authorizeCommentDeletion(
-  authenticatedUser: AuthenticatedUser
-): NextResponse | null {
-  if (isAdministratorRole(authenticatedUser.role)) {
-    return null;
-  }
-
-  return NextResponse.json(
-    {
-      error: "Forbidden",
-      message:
-        "Solo un administrador puede eliminar comentarios.",
+        "Solo el autor del comentario o un administrador puede ocultarlo.",
     },
     { status: 403 }
   );

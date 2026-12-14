@@ -4,7 +4,7 @@ import { parseBlogInput } from "../dtos/crud.dto";
 import { CalendarService } from "../services/calendar.service";
 import { BlogService } from "../services/blog.service";
 import { EmailService } from "../services/email.service";
-import { MAX_IMAGES_PER_PUBLICATION } from "../middlewares/media.middleware";
+import { MAX_IMAGES_PER_PUBLICATION } from "../constants";
 import { ContentType } from "../types/enums";
 import {
   badRequest,
@@ -73,32 +73,6 @@ export class CalendarController {
     const result = await CalendarService.displayEvents(db);
     if (result.error) return databaseError(result.error, "Could not find events.");
     return NextResponse.json({ success: true, data: result.data });
-  }
-
-  static async requestEventNotification(request: NextRequest, db: SupabaseClient) {
-    const body = await readBody<{
-      event?: { title?: string; content?: string };
-      recipients?: string[];
-    }>(request);
-    if (!body?.event?.title || !body.event.content || !body.recipients?.length) {
-      return badRequest("event and recipients are required.");
-    }
-
-    const result = await Promise.all(
-      body.recipients.map((recipientId) =>
-        import("../services/notification.service").then(({ NotificationService }) =>
-          NotificationService.notify(db, {
-            title: body.event?.title ?? "",
-            content: body.event?.content ?? "",
-            recipientId,
-            notificationType: "EVENT_NOTIFICATION",
-          })
-        )
-      )
-    );
-    const failed = result.find((item) => item.error);
-    if (failed?.error) return databaseError(failed.error, "Could not create notifications.");
-    return NextResponse.json({ success: true, data: result.map((item) => item.data) }, { status: 201 });
   }
 
   static async requestEventInfo(

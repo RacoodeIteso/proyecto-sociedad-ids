@@ -40,9 +40,10 @@ export const POST = withDatabase(async (request: NextRequest, db) => {
 
     // Normaliza role para que coincida siempre con el enum UserType
     const rawRole = String(user.type || "").toUpperCase();
+    // Unknown roles must never inherit administrator privileges.
     const validRole = Object.values(UserType).includes(rawRole as UserType)
       ? (rawRole as UserType)
-      : (Object.values(UserType)[0] as UserType);
+      : UserType.REGULAR_USER;
 
     const safeName =
       user.name?.trim() ||
@@ -59,7 +60,6 @@ export const POST = withDatabase(async (request: NextRequest, db) => {
     const response = NextResponse.json({
       success: true,
       data: {
-        token,
         user: {
           id: user.id,
           name: safeName,

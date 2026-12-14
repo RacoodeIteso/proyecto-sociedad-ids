@@ -4,7 +4,7 @@ import { parseBlogInput } from "../dtos/crud.dto";
 import { BlogService } from "../services/blog.service";
 import { ForumService } from "../services/forum.service";
 import { NotificationService } from "../services/notification.service";
-import { MAX_IMAGES_PER_PUBLICATION } from "../middlewares/media.middleware";
+import { MAX_IMAGES_PER_PUBLICATION } from "../constants";
 import {
   badRequest,
   databaseError,
