@@ -15,6 +15,9 @@
 /reports
 /.stryker-tmp
 
+# generated knowledge graph (rebuild before each commit, never merged)
+/graphify-out
+
 # next.js
 /.next/
 /out/

@@ -1,6 +1,6 @@
 ---
 name: pipeline-standards
-description: Use when writing, reviewing or committing code in this repository. Keeps changes green across the Biome lint/format gate, ast-grep AI-slop rules, jscpd, TypeScript, Vitest coverage and property tests, Stryker mutation thresholds, k6 performance tests, OWASP ZAP, SonarQube and the commit convention workflow.
+description: Use when writing, reviewing or committing code in this repository. Keeps changes green across the Biome lint/format gate, ast-grep AI-slop rules, jscpd, TypeScript, Vitest coverage and property tests, Stryker mutation thresholds, k6 performance tests, OWASP ZAP, SonarQube, the commit convention workflow and the graphify knowledge graph.
 ---
 
 # Pipeline standards
@@ -18,6 +18,13 @@ npm run build
 
 `npm run qa:gate` chains the lint, typecheck, slop, coverage and mutation gates
 exactly as `.github/workflows/qa-gate.yml` does in CI.
+
+## Knowledge graph (graphify)
+
+- `.githooks/pre-commit` runs `graphify update .` before every commit, so the graph matches the tree being committed. `package.json`'s `prepare` script sets `core.hooksPath` to `.githooks` on install.
+- `graphify-out/` is generated and git-ignored on purpose: a committed graph would conflict on every merge or rebase and add megabytes to the PR. Rebuild it locally; never stage it.
+- If `graphify` is not installed the hook skips with a notice instead of blocking the commit.
+- Query the graph (`graphify query "..."`) instead of reading all of `GRAPH_REPORT.md`. Code changes are covered by `update`; new or edited docs need the semantic extraction flow.
 
 After changing routes or startup behavior, also run the k6 smoke test:
 
