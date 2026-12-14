@@ -14,6 +14,19 @@ pnpm dev
 bun dev
 ```
 
+## Tests
+
+- `npm test` runs every unit test.
+- `npm run test:changed` runs only the tests affected by the files you edited
+  (uncommitted changes vs `HEAD`); untouched tests are not run. Against a base
+  branch use `npx vitest run --changed=origin/master`.
+- `npm run test:coverage` runs everything and enforces the coverage gate.
+
+CI (`.github/workflows/tests.yml`) follows the same split: pull requests run only
+the tests affected by the changed files, pushes run the full suite with coverage.
+Every run publishes a summary in the job's Summary tab with the pass/fail result,
+the test files that ran and the ones skipped because nothing they import changed.
+
 ### Orden del proyecto
 ```
 mi-proyecto/

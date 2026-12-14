@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:changed": "vitest run --changed --passWithNoTests",
     "test:mutation": "stryker run --incremental",
     "lint:slop": "ast-grep scan && jscpd src --config .jscpd.json",
     "qa:gate": "npm run lint && npm run typecheck && npm run lint:slop && npm run test:coverage && npm run test:mutation",

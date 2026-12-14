@@ -13,12 +13,15 @@ permissions:
 
 jobs:
   quality:
-    name: Lint, types, tests and coverage
+    name: Lint, types and unit tests
     runs-on: ubuntu-latest
 
     steps:
+      # Full history so pull requests can diff their changes against the base commit.
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,8 +38,28 @@ jobs:
       - name: Run TypeScript
         run: npm run typecheck
 
-      - name: Run unit tests with V8 coverage (fails below the configured threshold)
-        run: npm run test:coverage
+      # Pull requests run only the tests affected by the changed files; the rest
+      # are skipped. The full coverage gate runs on every push instead.
+      - name: Run unit tests affected by the change
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p reports
+          npx vitest run \
+            --changed=${{ github.event.pull_request.base.sha }} \
+            --passWithNoTests \
+            --reporter=default --reporter=json --outputFile=reports/vitest.json
+
+      - name: Run full unit tests with V8 coverage (fails below the configured threshold)
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p reports
+          npm run test:coverage -- --reporter=default --reporter=json --outputFile=reports/vitest.json
+
+      - name: Summarize unit tests
+        if: always()
+        env:
+          TEST_SCOPE: ${{ github.event_name == 'pull_request' && format('affected by changes vs {0}', github.event.pull_request.base.sha) || 'full suite' }}
+        run: node .github/scripts/unit-summary.mjs reports/vitest.json
 
       - name: Upload V8 coverage report
         if: always()
