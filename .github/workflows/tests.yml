@@ -1,7 +1,10 @@
 name: Unit Tests
 
 on:
+  # Only master pushes: PR branches already lint and test through pull_request,
+  # so a push trigger there would run everything twice.
   push:
+    branches: [master]
   pull_request:
 
 concurrency:

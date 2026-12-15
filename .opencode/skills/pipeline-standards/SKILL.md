@@ -16,8 +16,10 @@ npm run test:mutation
 npm run build
 ```
 
-`npm run qa:gate` chains the lint, typecheck, slop, coverage and mutation gates
-exactly as `.github/workflows/qa-gate.yml` does in CI.
+`npm run qa:gate` chains the typecheck, slop, coverage and mutation gates
+exactly as `.github/workflows/qa-gate.yml` does in CI. Biome runs once, in
+`.github/workflows/tests.yml`, so the same lint warning is not reported by
+every workflow that needs a green tree; run `npm run lint` before pushing.
 
 ## Knowledge graph (graphify)
 

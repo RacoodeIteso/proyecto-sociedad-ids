@@ -16,7 +16,7 @@
     "test:changed": "vitest run --changed --passWithNoTests",
     "test:mutation": "stryker run --incremental",
     "lint:slop": "ast-grep scan && jscpd src --config .jscpd.json",
-    "qa:gate": "npm run lint && npm run typecheck && npm run lint:slop && npm run test:coverage && npm run test:mutation",
+    "qa:gate": "npm run typecheck && npm run lint:slop && npm run test:coverage && npm run test:mutation",
     "perf:smoke": "k6 run --summary-export=k6-summary.json tests/performance/smoke.js",
     "perf:load": "k6 run --summary-export=k6-summary.json tests/performance/load.js"
   },
