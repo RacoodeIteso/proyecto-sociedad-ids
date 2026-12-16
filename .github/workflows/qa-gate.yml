@@ -29,7 +29,11 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
+
+      # npm ci skips lifecycle scripts; ast-grep needs its native binary linked.
+      - name: Link ast-grep binary
+        run: node node_modules/@ast-grep/cli/postinstall.js
 
       # Mutation testing only reruns mutants affected by the previous run.
       - name: Restore Stryker incremental cache

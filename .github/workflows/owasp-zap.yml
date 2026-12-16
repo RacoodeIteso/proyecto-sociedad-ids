@@ -34,7 +34,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build production bundle
         run: npm run build
@@ -42,7 +42,15 @@ jobs:
       - name: Start Next.js server
         run: |
           nohup npm run start > next-start.log 2>&1 &
-          npx --yes wait-on http://localhost:3000 --timeout 60000
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000 > /dev/null; then
+              echo "Server is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat next-start.log
+          exit 1
 
       - name: Post running scan status
         if: github.event_name == 'pull_request'

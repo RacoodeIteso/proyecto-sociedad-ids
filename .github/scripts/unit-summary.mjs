@@ -77,7 +77,8 @@ export function formatSummary(summary, scope) {
 }
 
 function main() {
-  const reportPath = process.argv[2] ?? "reports/vitest.json";
+  // Fixed path: the report is always written next to the test run.
+  const reportPath = "reports/vitest.json";
   const report = existsSync(reportPath)
     ? JSON.parse(readFileSync(reportPath, "utf8"))
     : null;

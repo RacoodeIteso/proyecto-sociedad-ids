@@ -30,6 +30,8 @@ const TYPES = [
 const TITLE_LIMIT = 80;
 const TITLE_PATTERN = new RegExp(`^(${TYPES.join("|")}): \\S`);
 const ISSUE_PATTERN = /^Issue:\s+(#\d+|https?:\/\/\S+)$/;
+// Absolute path: Sonar flags PATH-based lookups in CI scripts.
+const GIT = "/usr/bin/git";
 
 function validateTitle(title) {
   const errors = [];
@@ -73,14 +75,14 @@ export function validateMessage(message) {
 function commitMessages(base, head) {
   if (!base || !head) return [];
 
-  const shas = execFileSync("git", ["rev-list", "--no-merges", `${base}..${head}`], {
+  const shas = execFileSync(GIT, ["rev-list", "--no-merges", `${base}..${head}`], {
     encoding: "utf8",
   })
     .split("\n")
     .filter(Boolean);
 
   return shas.map((sha) =>
-    execFileSync("git", ["log", "-1", "--format=%B", sha], { encoding: "utf8" })
+    execFileSync(GIT, ["log", "-1", "--format=%B", sha], { encoding: "utf8" })
   );
 }
 

@@ -69,7 +69,8 @@ export default function Navbar() {
       })
       .finally(() => {
         if (active) setNotificationsLoading(false);
-      });
+      })
+      .catch(() => {});
 
     return () => {
       active = false;
