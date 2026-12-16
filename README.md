@@ -14,6 +14,23 @@ pnpm dev
 bun dev
 ```
 
+## Correr con Docker (obligatorio si no tienes Linux)
+
+Si trabajas en macOS o Windows, levanta el proyecto con la imagen Docker en vez
+de instalar Node localmente. También es el artefacto que se despliega en
+Kubernetes.
+
+```bash
+docker build \
+  --build-arg NEXT_PUBLIC_SUPABASE_URL="$NEXT_PUBLIC_SUPABASE_URL" \
+  --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+  -t sociedad-ids:latest .
+docker run -d -p 3000:3000 --env-file .env -e ENTORNO=PRODUCTION -e HOSTNAME=0.0.0.0 sociedad-ids:latest
+```
+
+Pasos completos, variables de entorno, publicación de la imagen y notas para
+Kubernetes: **[docs/docker.md](docs/docker.md)**.
+
 ## Tests
 
 - `npm test` runs every unit test.
