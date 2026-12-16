@@ -1,15 +1,4 @@
-import { ContentType, UserType } from "./enums";
-
-export interface UserInput {
-  id?: string;
-  name: string;
-  username: string;
-  email: string;
-  externalAuthProvider: string;
-  type: UserType;
-  notificationsEnabled?: boolean;
-  seed?: string;
-}
+import type { ContentType, UserType } from "./enums";
 
 export interface UserUpdateInput {
   username?: string;
@@ -61,12 +50,6 @@ export type BlogUpdateInput = Partial<
   >
 >;
 
-export interface CalendarInput {
-  id?: string;
-  semesterStartDate: string;
-  semesterEndDate: string;
-}
-
 export interface CommentInput {
   id?: string;
   content: string;
@@ -78,11 +61,6 @@ export interface CommentInput {
 export interface CommentUpdateInput {
   content?: string;
   isHiddenByAuthor?: boolean;
-}
-
-export interface ForumInput {
-  blogId: string;
-  lastActivityDate?: string | null;
 }
 
 export interface NotificationInput {

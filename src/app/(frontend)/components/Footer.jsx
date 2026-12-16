@@ -112,7 +112,7 @@ export default function Footer() {
             <ul className="space-y-3 text-[17px]">
               <li>
                 <a
-                  href="#"
+                  href="https://github.com/RacoodeIteso"
                   className="hover:text-[#9FA1FF] transition-colors"
                 >
                   Synergy Lab

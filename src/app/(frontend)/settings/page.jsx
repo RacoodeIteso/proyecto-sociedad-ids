@@ -23,6 +23,7 @@ export default function SettingsPage() {
   useEffect(() => {
     let active = true;
 
+    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
     const loadProfile = async () => {
       // 1. Caché local tras montar en el cliente
       try {
@@ -35,7 +36,7 @@ export default function SettingsPage() {
           setNotificationsEnabled(Boolean(parsed.notificationsEnabled));
         }
       } catch {
-        // Ignorar errores de parseo
+        setUser(null);
       }
 
       // 2. Sincroniza con Supabase
@@ -66,6 +67,7 @@ export default function SettingsPage() {
     setStatusMsg({ type: "", text: "" });
   };
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -223,11 +225,15 @@ export default function SettingsPage() {
             </div>
 
             <div className="flex-1 w-full space-y-3">
-              <label className="block text-sm font-medium text-[#FFFAEA]">
+              <label
+                htmlFor="blobatar-seed"
+                className="block text-sm font-medium text-[#FFFAEA]"
+              >
                 Semilla (Seed) de tu Blobatar
               </label>
               <div className="flex gap-2">
                 <Input
+                  id="blobatar-seed"
                   type="text"
                   value={seed}
                   onChange={(e) => {
@@ -303,10 +309,14 @@ export default function SettingsPage() {
               />
 
               <div>
-                <label className="block text-sm font-medium text-[#FFFAEA] mb-1.5">
+                <label
+                  htmlFor="admin-role"
+                  className="block text-sm font-medium text-[#FFFAEA] mb-1.5"
+                >
                   Rol
                 </label>
                 <select
+                  id="admin-role"
                   value={adminRole}
                   onChange={(e) => setAdminRole(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-[#FFFAEA]/10 border border-[#9FA1FF]/30 text-[#FFFAEA] focus:outline-none focus:border-[#9FA1FF] transition-colors"

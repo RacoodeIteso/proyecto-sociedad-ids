@@ -1,15 +1,7 @@
 export async function apiFetch(url, options = {}) {
   try {
-    const token =
-      typeof window !== "undefined"
-        ? localStorage.getItem("accessToken") || localStorage.getItem("token")
-        : null;
-
     const headers = {
       "Content-Type": "application/json",
-      ...(token && token !== "undefined" && token !== "null"
-        ? { Authorization: `Bearer ${token}` }
-        : {}),
       ...options.headers,
     };
 

@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { withDatabase } from "../../../../middlewares/database.middleware";
 import { withAdministrator } from "../../route.helpers";
 import { UserController } from "../../../../controllers/user.controller";
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest, context: Context) {
   const { userId } = await context.params;
 
   return withDatabase(
-    withAdministrator((currentRequest, db) =>
+    withAdministrator((_currentRequest, db) =>
       UserController.getUserForManagement(db, userId)
     )
   )(request);

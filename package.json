@@ -3,33 +3,48 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "biome ci .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:changed": "vitest run --changed --passWithNoTests",
+    "test:mutation": "stryker run --incremental",
+    "lint:slop": "ast-grep scan && jscpd src --config .jscpd.json",
+    "qa:gate": "npm run typecheck && npm run lint:slop && npm run test:coverage && npm run test:mutation",
+    "perf:smoke": "k6 run --summary-export=k6-summary.json tests/performance/smoke.js",
+    "perf:load": "k6 run --summary-export=k6-summary.json tests/performance/load.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1169.0",
     "@aws-sdk/s3-request-presigner": "^3.1169.0",
-    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
-    "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-icons": "^5.7.0"
   },
   "devDependencies": {
+    "@ast-grep/cli": "^0.51.4",
+    "@biomejs/biome": "2.6.11",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@tailwindcss/turbopack": "^4",
-    "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^20",
+    "@types/node": "^22.20.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "^4.11.0",
+    "jscpd": "^5.4.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.2"
   }
 }

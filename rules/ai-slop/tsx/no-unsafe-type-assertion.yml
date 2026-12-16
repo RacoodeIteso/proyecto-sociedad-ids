@@ -1,0 +1,8 @@
+id: no-unsafe-type-assertion
+language: Tsx
+severity: error
+message: Unsafe type assertion (as any / as unknown as T). Narrow the type instead.
+rule:
+  any:
+    - pattern: $EXPR as any
+    - pattern: $EXPR as unknown as $TYPE

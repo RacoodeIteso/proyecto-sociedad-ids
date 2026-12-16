@@ -44,8 +44,6 @@ export default function BlogPostCard({ post, onSelect, isAdmin, onDelete }) {
   return (
     <article
       onClick={() => onSelect(post)}
-      role="button"
-      tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();

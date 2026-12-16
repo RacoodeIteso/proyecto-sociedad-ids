@@ -1,5 +1,5 @@
-import { BlogInput, CommentInput, UserInput } from "../types/crud.types";
-import { ContentType, UserType } from "../types/enums";
+import type { BlogInput, CommentInput } from "../types/crud.types";
+import { ContentType } from "../types/enums";
 
 function isString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -13,39 +13,6 @@ function isContentType(value: unknown): value is ContentType {
   return Object.values(ContentType).includes(value as ContentType);
 }
 
-function isUserType(value: unknown): value is UserType {
-  return Object.values(UserType).includes(value as UserType);
-}
-
-export function parseUserInput(
-  value: unknown
-): UserInput | null {
-  if (!value || typeof value !== "object") return null;
-  const input = value as Record<string, unknown>;
-
-  if (
-    !isString(input.name) ||
-    !isString(input.username) ||
-    !isString(input.email) ||
-    !isString(input.externalAuthProvider) ||
-    !isUserType(input.type)
-  ) {
-    return null;
-  }
-
-  return {
-    id: isString(input.id) ? input.id : undefined,
-    name: input.name,
-    username: input.username,
-    email: input.email,
-    externalAuthProvider: input.externalAuthProvider,
-    type: input.type,
-    notificationsEnabled:
-      typeof input.notificationsEnabled === "boolean"
-        ? input.notificationsEnabled
-        : undefined,
-  };
-}
 // R-02
 type ValidatedRequiredBlogFields = {
   title: string;
@@ -79,6 +46,7 @@ function hasValidOptionalBlogFields(
   );
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export function parseBlogInput(
   value: unknown
 ): BlogInput | null {

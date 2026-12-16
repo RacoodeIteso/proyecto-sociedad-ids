@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
-import { SupabaseClient } from "@supabase/supabase-js";
+import { type NextRequest, NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseBlogInput } from "../dtos/crud.dto";
 import { BlogService } from "../services/blog.service";
 import { ForumService } from "../services/forum.service";
 import { NotificationService } from "../services/notification.service";
-import { MAX_IMAGES_PER_PUBLICATION } from "../middlewares/media.middleware";
+import { MAX_IMAGES_PER_PUBLICATION } from "../constants";
 import {
   badRequest,
   databaseError,
@@ -28,6 +28,7 @@ export class BlogController {
     if (result.error) return databaseError(result.error, "Could not publish the post.");
 
     // Best effort: notify subscribed users about the new publication.
+    // ast-grep-ignore: no-empty-catch
     try {
       await NotificationService.notifyNewPublication(db, result.data);
     } catch {
@@ -99,6 +100,7 @@ export class BlogController {
 
   static async listPosts(_request: NextRequest, db: SupabaseClient) {
     // Best effort: forum posts expire at the end of their semester.
+    // ast-grep-ignore: no-empty-catch
     try {
       await ForumService.cleanupExpired(db);
     } catch {

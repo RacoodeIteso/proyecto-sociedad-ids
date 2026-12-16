@@ -14,6 +14,36 @@ pnpm dev
 bun dev
 ```
 
+## Correr con Docker (obligatorio si no tienes Linux)
+
+Si trabajas en macOS o Windows, levanta el proyecto con la imagen Docker en vez
+de instalar Node localmente. También es el artefacto que se despliega en
+Kubernetes.
+
+```bash
+docker build \
+  --build-arg NEXT_PUBLIC_SUPABASE_URL="$NEXT_PUBLIC_SUPABASE_URL" \
+  --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+  -t sociedad-ids:latest .
+docker run -d -p 3000:3000 --env-file .env -e ENTORNO=PRODUCTION -e HOSTNAME=0.0.0.0 sociedad-ids:latest
+```
+
+Pasos completos, variables de entorno, publicación de la imagen y notas para
+Kubernetes: **[docs/docker.md](docs/docker.md)**.
+
+## Tests
+
+- `npm test` runs every unit test.
+- `npm run test:changed` runs only the tests affected by the files you edited
+  (uncommitted changes vs `HEAD`); untouched tests are not run. Against a base
+  branch use `npx vitest run --changed=origin/master`.
+- `npm run test:coverage` runs everything and enforces the coverage gate.
+
+CI (`.github/workflows/tests.yml`) follows the same split: pull requests run only
+the tests affected by the changed files, pushes run the full suite with coverage.
+Every run publishes a summary in the job's Summary tab with the pass/fail result,
+the test files that ran and the ones skipped because nothing they import changed.
+
 ### Orden del proyecto
 ```
 mi-proyecto/
@@ -31,14 +61,14 @@ mi-proyecto/
 │   │   └── user.service.ts
 │   ├── repositories/       # Consultas directas a la Base de Datos
 │   │   └── user.repository.ts
-│   ├── models/             # Esquemas/Modelos de ORM (Prisma, Mongoose)
-│   ├── dtos/               # Objetos de transferencia de datos / Validaciones (Zod)
-│   ├── routes/             # (Opcional) Definición de rutas y middlewares por grupo de endpoints
+│   ├── dtos/               # Objetos de transferencia de datos / Validaciones
+│   ├── factories/          # Creación de clientes (base de datos, almacenamiento)
 │   ├── lib/                # Inicialización de clientes (DB, Auth, etc.)
-│   ├── logger/             # Configuración de logs (Pino, Winston)
+│   ├── logger/             # Configuración de logs
+│   ├── middlewares/        # Autenticación, errores y conexión a la base de datos
 │   ├── types/              # Interfaces y tipos globales de TypeScript
 │   ├── utils/              # Funciones helper puras
-│   └── middleware.ts       # OBLIGATORIO: Middleware oficial en la raíz de src/
+│   └── constants.ts        # Constantes compartidas
 ├── next.config.ts
 ├── package.json
 └── tsconfig.json

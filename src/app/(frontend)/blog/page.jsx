@@ -131,6 +131,7 @@ export default function BlogPage() {
     imageUrlsText: "",
   });
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   async function reloadPosts() {
     try {
       const res = await fetch("/api/blog", {
@@ -182,6 +183,7 @@ export default function BlogPage() {
     }
   }
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   async function handleCreatePost(e) {
     e.preventDefault();
     setFormError("");
@@ -388,9 +390,16 @@ export default function BlogPage() {
 
       {/* Modal de creación (Solo Administrador) */}
       {isAdmin && showCreateModal && (
+        // biome-ignore lint/a11y/useSemanticElements: full-screen backdrop closes the modal; its content cannot live inside a native button
         <div
           className="fixed inset-0 z-50 bg-[#010736]/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setShowCreateModal(false)}
+          role="button"
+          tabIndex={0}
+          aria-label="Cerrar formulario"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setShowCreateModal(false);
+          }}
         >
           <Card
             variant="dark"
@@ -419,10 +428,14 @@ export default function BlogPage() {
 
             <form onSubmit={handleCreatePost} className="space-y-4 font-jost">
               <div>
-                <label className="block text-sm font-medium text-[#FFFAEA] mb-1.5">
+                <label
+                  htmlFor="post-type"
+                  className="block text-sm font-medium text-[#FFFAEA] mb-1.5"
+                >
                   Tipo de publicación
                 </label>
                 <select
+                  id="post-type"
                   value={formData.cardStyle}
                   onChange={(e) => {
                     const style = e.target.value;

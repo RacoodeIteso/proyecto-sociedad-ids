@@ -22,6 +22,7 @@ const CHIP_PARTICLES = [
   { tx: "4px", ty: "-15px", size: 3 },
 ];
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
 export default function ForumCommentCard({
   comment,
   depth = 0,
@@ -134,6 +135,7 @@ export default function ForumCommentCard({
                 )}
 
                 <svg
+                  aria-hidden="true"
                   viewBox="0 0 24 24"
                   className="w-5 h-5 transition-transform duration-200"
                   fill={isLiked ? accentColor : "none"}

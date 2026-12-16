@@ -5,6 +5,7 @@ INSERT INTO public."User" (
     name,
     username,
     email,
+    "passwordHash",
     "externalAuthProvider",
     "notificationsEnabled",
     type
@@ -14,6 +15,7 @@ INSERT INTO public."User" (
     'Ana Administradora',
     'ana.admin',
     'ana.admin@example.com',
+    'scrypt$00112233445566778899aabbccddeeff$c911d27275ec36c9f4b0608f60483cab696b762b352b511362f66e809e89f6fe1fb1a88871e56bba60696fd2274584dc89868408e1c0b9b3e3c3cc1d550a1734',
     'google',
     TRUE,
     'ADMINISTRATOR'
@@ -23,6 +25,7 @@ INSERT INTO public."User" (
     'Bruno Estudiante',
     'bruno.student',
     'bruno.student@example.com',
+    'scrypt$00112233445566778899aabbccddeeff$c911d27275ec36c9f4b0608f60483cab696b762b352b511362f66e809e89f6fe1fb1a88871e56bba60696fd2274584dc89868408e1c0b9b3e3c3cc1d550a1734',
     'google',
     TRUE,
     'REGULAR_USER'
@@ -32,6 +35,7 @@ INSERT INTO public."User" (
     'Carla Estudiante',
     'carla.student',
     'carla.student@example.com',
+    'scrypt$00112233445566778899aabbccddeeff$c911d27275ec36c9f4b0608f60483cab696b762b352b511362f66e809e89f6fe1fb1a88871e56bba60696fd2274584dc89868408e1c0b9b3e3c3cc1d550a1734',
     'github',
     FALSE,
     'REGULAR_USER'

@@ -1,9 +1,9 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import {
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
   BlogCreateInput,
   BlogUpdateInput,
 } from "../types/crud.types";
-import { ContentType } from "../types/enums";
+import type { ContentType } from "../types/enums";
 
 export class BlogRepository {
   static async create(
@@ -81,16 +81,6 @@ export class BlogRepository {
       .single();
   }
 
-  static async delete(
-    db: SupabaseClient,
-    blogId: string
-  ) {
-    return db
-      .from("Blog")
-      .delete()
-      .eq("id", blogId);
-  }
-
     static async updateViewCount(
     db: SupabaseClient,
     blogId: string,
@@ -111,6 +101,5 @@ export interface BlogRepositoryPort {
   findVisible: typeof BlogRepository.findVisible;
   update: typeof BlogRepository.update;
   setVisibility: typeof BlogRepository.setVisibility;
-  delete: typeof BlogRepository.delete;
   updateViewCount: typeof BlogRepository.updateViewCount;
 }

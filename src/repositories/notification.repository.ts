@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import { NotificationInput } from "../types/crud.types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { NotificationInput } from "../types/crud.types";
 
 export class NotificationRepository {
   static async create(
@@ -51,27 +51,5 @@ export class NotificationRepository {
       .order("notificationTime", {
         ascending: false,
       });
-  }
-
-  static async markAsRead(
-    db: SupabaseClient,
-    notificationId: string
-  ) {
-    return db
-      .from("Notification")
-      .update({ isRead: true })
-      .eq("id", notificationId)
-      .select()
-      .single();
-  }
-
-  static async delete(
-    db: SupabaseClient,
-    notificationId: string
-  ) {
-    return db
-      .from("Notification")
-      .delete()
-      .eq("id", notificationId);
   }
 }

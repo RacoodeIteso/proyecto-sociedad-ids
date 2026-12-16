@@ -1,0 +1,31 @@
+node_modules
+.next
+out
+build
+
+# secrets: never bake .env into the image
+.env
+.env.*
+!.template.env
+
+# artifacts and tooling
+coverage
+reports
+.stryker-tmp
+.vercel
+.github
+.githooks
+graphify-out
+.zap
+BDshards
+docs
+tests
+postman
+rules
+skills-lock.json
+*.md
+
+.DS_Store
+*.pem
+*.tsbuildinfo
+next-env.d.ts

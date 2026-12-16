@@ -1,0 +1,10 @@
+id: no-todo-without-ticket
+language: Tsx
+severity: error
+message: TODO/FIXME without a tracking ticket. Reference an issue (#123) or URL.
+rule:
+  all:
+    - kind: comment
+    - regex: (?i)\b(TODO|FIXME)\b
+    - not:
+        regex: (?i)(TODO|FIXME)[^\n]*(#[0-9]+|https?://)
