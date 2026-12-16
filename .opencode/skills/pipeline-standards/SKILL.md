@@ -83,8 +83,7 @@ npm run perf:smoke
 
 ## SonarQube
 
-- `.github/workflows/sonarqube.yml` runs `npm run test:coverage` and scans with `sonar-project.properties`.
-- The scan is skipped with a notice until the repository defines `SONAR_TOKEN`; do not add a fake token or hard-code credentials.
+- Analysis runs from the SonarQube Cloud app installed on the repository, on every pull request; there is no workflow file to maintain.
 - Keep `sonar.projectKey` and `sonar.organization` aligned with the SonarCloud project.
 - Treat new SonarQube bug, vulnerability and code-smell findings on changed code as review blockers.
 
