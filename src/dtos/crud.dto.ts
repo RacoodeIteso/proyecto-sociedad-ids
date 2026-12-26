@@ -115,7 +115,8 @@ export function parseCommentInput(
   if (
     !isString(input.content) ||
     !isString(input.authorId) ||
-    !isString(input.forumId)
+    !isString(input.forumId) ||
+    !isOptionalString(input.parentCommentId)
   ) {
     return null;
   }

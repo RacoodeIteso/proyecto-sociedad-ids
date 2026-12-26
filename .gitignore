@@ -49,3 +49,5 @@ next-env.d.ts
 # agents
 .agents/
 .hermes/
+test-results
+playwright-report/

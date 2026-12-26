@@ -74,7 +74,7 @@ Archivo completo: `BDshards/soft_delete.sql`. **Si falta `isVisible`, ocultar/bo
 
 ### 2.2 Proveedores externos (`externalAuthProvider = google/github`)
 
-El seed marca usuarios como `google`/`github`, pero no hay SSO implementado. Con el login por contraseña ya no pueden entrar hasta que se cablee el proveedor o se les asigne contraseña. **Decisión de producto.**
+El seed marca usuarios como `google`/`github`, pero no hay SSO implementado. Con el login por contraseña ya no pueden entrar hasta que se cablee el proveedor o se les asigne contraseña. **Decisión de producto.** El candidato más probable es Microsoft Entra ID restringido a cuentas institucionales; implica abstraer la autenticación actual. Ver `docs/FEATURES_PROXIMAS.md`.
 
 ### 2.3 Sin rate limiting ni bloqueo de fuerza bruta
 
@@ -84,11 +84,9 @@ El seed marca usuarios como `google`/`github`, pero no hay SSO implementado. Con
 
 Se puede registrar cualquier email sin verificarlo (suplantación/squatting) y no hay "olvidé mi contraseña". **Producto + proveedor de correo.**
 
-### 2.5 Token en `localStorage` (XSS → robo de sesión)
+### 2.5 Sesión sin revocación ni refresh
 
-`src/lib/api.js` y `AuthSlider.jsx` guardan el JWT en `localStorage` y lo mandan como `Bearer`, aunque el backend ya emite cookie `httpOnly`. Cualquier XSS roba el token y no hay revocación (JWT de 24 h, sin refresh ni blacklist). **Recomendación:** usar solo la cookie `httpOnly` y borrar el manejo de `accessToken` en el cliente. Validar que ninguna vista dependa del token en JS.
-
-Relacionado: no hay CSP ni cabeceras de seguridad en `next.config.ts`. Sin CSP, el riesgo de robo de token vía XSS es mayor.
+El JWT viaja solo en cookie `httpOnly` (ya no se guarda ni se envía como `Bearer` desde el frontend). Aun así dura 24 h sin refresh ni blacklist: el logout borra la cookie, pero un token copiado sigue siendo válido hasta expirar, y los cambios de rol no se reflejan hasta renovar sesión. Tampoco hay CSP ni cabeceras de seguridad en `next.config.ts`. **Recomendación:** definir expiración corta + refresh/revocación al migrar de proveedor de auth.
 
 ### 2.6 CSRF
 
@@ -105,7 +103,8 @@ La cookie es `SameSite=Lax` y las mutaciones son `POST` con JSON, lo que hoy fre
 | Severidad | Hallazgo | Por qué no se corrigió |
 |-----------|----------|------------------------|
 | Media | `databaseError()` devuelve `error.message` y `error.code` crudos de Postgres al cliente (fuga de esquema/consultas). | Requiere mapear errores por caso; riesgo de romper mensajes que el frontend muestra. |
-| Media | `withDatabase` ejecuta un `SELECT` de health-check (`Blog`) en **cada** request. | Cambio de infraestructura/rendimiento; validar impacto real. |
+| Media | **Auth acoplada a JWT/contraseña local** (`externalAuthProvider` sin uso, login/register emiten JWT directo, sin SSO institucional). Posible migración a MicrosoftAuth. | Decisión de producto; propuesta en `docs/FEATURES_PROXIMAS.md`. |
+| Media | **Cobertura de rendimiento insuficiente**: k6 solo prueba `/` y `/landingpage`; faltan módulos autenticados y prueba de capacidad con sesiones. | Requiere staging con DB; plan resumido en `docs/pruebas-rendimiento-k6.md`. |
 | Media | El `likeCount` de comentarios depende del trigger `sync_like_count` de `Like`; `/api/forum` PATCH además hace `count` + `update` manual (redundante y con condición de carrera). | Hay dos mecanismos para lo mismo; decidir si se confía solo en el trigger. |
 | Media | `parentCommentId` no se valida contra `forumId`: se puede responder a un comentario de otro foro. | Regla de integridad a definir; requiere consulta extra. |
 | Baja | `changeUsername` no valida longitud ni unicidad; violar el `UNIQUE` devuelve 500 en vez de 409. | Necesita definir reglas de username. |

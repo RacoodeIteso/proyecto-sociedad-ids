@@ -3,11 +3,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   BlogRepository,
   type BlogRepositoryPort,
-} from "../../src/repositories/blog.repository";
-import { CommentRepository } from "../../src/repositories/comment.repository";
-import { ForumRepository } from "../../src/repositories/forum.repository";
-import { BlogService } from "../../src/services/blog.service";
-import { CommentService } from "../../src/services/comment.service";
+} from "../../../src/repositories/blog.repository";
+import { CommentRepository } from "../../../src/repositories/comment.repository";
+import { ForumRepository } from "../../../src/repositories/forum.repository";
+import { BlogService } from "../../../src/services/blog.service";
+import { CommentService } from "../../../src/services/comment.service";
 
 const db = {} as SupabaseClient;
 

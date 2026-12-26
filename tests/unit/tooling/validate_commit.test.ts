@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { validateMessage } from "../../.github/scripts/validate-commit.mjs";
+// .github/scripts/*.mjs are untyped ESM.
+import { validateMessage } from "../../../.github/scripts/validate-commit.mjs";
 
 describe("commit convention", () => {
   it("accepts the documented format", () => {
@@ -26,7 +27,9 @@ describe("commit convention", () => {
   });
 
   it("rejects a missing blank line and an empty issue reference", () => {
-    const errors = validateMessage("FIX: close the modal\n- Missing blank line\nIssue: ");
+    const errors = validateMessage(
+      "FIX: close the modal\n- Missing blank line\nIssue: ",
+    );
 
     expect(errors).toHaveLength(2);
   });

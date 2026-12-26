@@ -21,7 +21,9 @@ export function verifyPassword(
 ): boolean {
   if (!stored) return false;
 
-  const [scheme, saltHex, hashHex] = stored.split("$");
+  const parts = stored.split("$");
+  if (parts.length !== 3) return false;
+  const [scheme, saltHex, hashHex] = parts;
   if (scheme !== SCHEME || !saltHex || !hashHex) return false;
 
   const expected = Buffer.from(hashHex, "hex");

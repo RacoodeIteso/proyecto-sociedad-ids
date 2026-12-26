@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getStrTimestamp, getTimestamp } from "../../src/utils/time_utils";
+import { getStrTimestamp, getTimestamp } from "../../../src/utils/time_utils";
 
 describe("time_utils", () => {
   afterEach(() => {

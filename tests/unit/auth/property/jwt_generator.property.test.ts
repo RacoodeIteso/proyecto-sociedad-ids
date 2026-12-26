@@ -1,11 +1,11 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { UserType } from "../../../src/types/enums";
+import { UserType } from "../../../../src/types/enums";
 import {
   extractToken,
   generateJWT,
   verifyToken,
-} from "../../../src/utils/jwt_generator";
+} from "../../../../src/utils/jwt_generator";
 
 const payloadArbitrary = fc.record({
   id: fc.oneof(

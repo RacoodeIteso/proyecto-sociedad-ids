@@ -1,7 +1,14 @@
 // Mutation testing: fails the gate when tests survive too many mutants.
 export default {
   testRunner: "vitest",
-  mutate: ["src/utils/**/*.ts", "src/lib/api.js"],
+  mutate: [
+    "src/utils/**/*.ts",
+    "src/lib/api.js",
+    "src/dtos/**/*.ts",
+    "src/middlewares/auth.middleware.ts",
+    "src/middlewares/error.middleware.ts",
+    "src/controllers/controller.helpers.ts",
+  ],
   coverageAnalysis: "perTest",
   incremental: true,
   incrementalFile: "reports/stryker/incremental.json",

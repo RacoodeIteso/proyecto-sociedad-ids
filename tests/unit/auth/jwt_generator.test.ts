@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { UserType } from "../../src/types/enums";
+import { UserType } from "../../../src/types/enums";
 import {
   extractToken,
   generateJWT,
   verifyToken,
-} from "../../src/utils/jwt_generator";
+} from "../../../src/utils/jwt_generator";
 
 const payload = {
   id: 7,
