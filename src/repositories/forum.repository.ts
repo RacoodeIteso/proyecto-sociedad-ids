@@ -1,32 +1,52 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import { ForumInput } from "../types/crud.types";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { ContentType } from "../types/enums";
 
 export class ForumRepository {
-  static async create(
+  static async findGeneralForumId(
     db: SupabaseClient,
-    forum: Required<ForumInput>
+    title: string
   ) {
     return db
-      .from("Forum")
-      .insert({
-        blogId: forum.blogId,
-        lastActivityDate:
-          forum.lastActivityDate ?? null,
-      })
-      .select()
-      .single();
+      .from("Blog")
+      .select("id")
+      .eq("title", title)
+      .maybeSingle();
   }
 
-  static async findByBlogId(
+  /**
+   * A general forum is a hidden Blog plus its Forum row.
+   * The Blog is inserted first because Forum references it.
+   */
+  static async createGeneralForum(
     db: SupabaseClient,
-    blogId: string
-  ) {
-    return db
-      .from("Forum")
-      .select("*")
-      .eq("blogId", blogId)
-      .maybeSingle();
+    input: {
+      id: string;
+      title: string;
+      content: string;
+      now: string;
+    }
+  ): Promise<{ error: unknown }> {
+    const blog = await db.from("Blog").insert({
+      id: input.id,
+      title: input.title,
+      content: input.content,
+      creationDate: input.now,
+      isVisible: false,
+      publicationType: ContentType.BLOG,
+      eventStartDate: input.now,
+      eventEndDate: input.now,
+    });
+
+    if (blog.error) {
+      return { error: blog.error };
+    }
+
+    const forum = await db.from("Forum").insert({
+      blogId: input.id,
+      lastActivityDate: input.now,
+    });
+
+    return { error: forum.error };
   }
 
   static async updateActivity(
@@ -37,18 +57,6 @@ export class ForumRepository {
     return db
       .from("Forum")
       .update({ lastActivityDate })
-      .eq("blogId", blogId)
-      .select()
-      .single();
-  }
-
-  static async delete(
-    db: SupabaseClient,
-    blogId: string
-  ) {
-    return db
-      .from("Forum")
-      .delete()
       .eq("blogId", blogId);
   }
 
@@ -58,9 +66,10 @@ export class ForumRepository {
       .toISOString()
       .slice(0, 10)
   ) {
+    // Soft delete: expired forums are hidden instead of deleted.
     return db
       .from("Blog")
-      .delete()
+      .update({ isVisible: false })
       .eq("publicationType", ContentType.FORUM)
       .not("expirationDate", "is", null)
       .lte("expirationDate", today)

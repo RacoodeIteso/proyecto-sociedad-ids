@@ -1,4 +1,4 @@
-import type { FileObject } from "../models/FileObject";
+import type { FileObject } from "../types/file.types";
 import { R2StorageProvider } from "../lib/r2_connect";
 
 export interface StorageProvider {

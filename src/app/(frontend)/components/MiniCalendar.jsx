@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useState, useSyncExternalStore } from "react";
+import { Suspense, useState, useSyncExternalStore } from "react";
 
 const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
@@ -80,12 +80,14 @@ function MiniCalendarContent({
     <section className="m-[10px] box-border flex h-auto w-[250px] flex-col gap-3 rounded-2xl border border-white/[0.18] bg-white/[0.06] p-[15px] font-sans text-white shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-[14px]">
       <div className="flex justify-end gap-[15px] pr-[5px]">
         <button
+          type="button"
           className="cursor-pointer border-0 bg-transparent px-[6px] py-0.5 text-base text-white transition-colors hover:text-[#9FA1FF]"
           onClick={() => changeMonth(-1)}
         >
           &lt;
         </button>
         <button
+          type="button"
           className="cursor-pointer border-0 bg-transparent px-[6px] py-0.5 text-base text-white transition-colors hover:text-[#9FA1FF]"
           onClick={() => changeMonth(1)}
         >
@@ -115,7 +117,7 @@ function MiniCalendarContent({
               {day}
               {eventDates.has(dateKey) && (
                 <span
-                  aria-label="Hay un evento"
+                  title="Hay un evento"
                   className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[#F4C95D]"
                 />
               )}

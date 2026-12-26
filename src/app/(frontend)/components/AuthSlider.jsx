@@ -43,25 +43,14 @@ export default function AuthSlider({ initialMode = "login" }) {
   };
 
   const saveSessionAndRedirect = (res, fallbackUser) => {
-    const token =
-      res.token ||
-      res.accessToken ||
-      res.data?.token ||
-      res.data?.accessToken;
-
     const userObj =
       res.user ||
       res.data?.user ||
       (res.email || res.username ? res : fallbackUser);
 
-    if (token) {
-      localStorage.setItem("accessToken", token);
-    }
     if (userObj) {
-      const { password, token: _t, accessToken: _at, ...safeUser } = userObj;
+      const { password, ...safeUser } = userObj;
       void password;
-      void _t;
-      void _at;
       localStorage.setItem("currentUser", JSON.stringify(safeUser));
     }
 

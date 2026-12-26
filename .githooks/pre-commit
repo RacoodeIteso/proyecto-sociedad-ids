@@ -1,0 +1,13 @@
+#!/bin/sh
+# Refresh the local knowledge graph before every commit so agents query a graph
+# that matches the tree. The output is git-ignored: regenerable, never merged.
+if ! command -v graphify >/dev/null 2>&1; then
+  echo "pre-commit: graphify not installed, skipping graph refresh" >&2
+  exit 0
+fi
+
+if ! graphify update . >/dev/null 2>&1; then
+  echo "pre-commit: graphify update failed, graph may be stale" >&2
+fi
+
+exit 0

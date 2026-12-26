@@ -1,6 +1,6 @@
 import jwt, {
-  JwtPayload,
-  SignOptions,
+  type JwtPayload,
+  type SignOptions,
 } from "jsonwebtoken";
 import configService from "./config.service";
 import { Logger } from "../logger/logger";
@@ -59,10 +59,9 @@ export const verifyToken = (
     const tokenValue =
       tokenParts.length === 2 ? tokenParts[1] : token;
 
-    const decoded = jwt.verify(
-      tokenValue,
-      configService.SECRET
-    ) as CustomJwtPayload;
+    const decoded = jwt.verify(tokenValue, configService.SECRET, {
+      algorithms: ["HS256"],
+    }) as CustomJwtPayload;
 
     if (
       decoded.id === undefined ||

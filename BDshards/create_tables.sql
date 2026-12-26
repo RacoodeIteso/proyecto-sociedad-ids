@@ -3,6 +3,7 @@ CREATE TABLE public."User" (
     name VARCHAR(64) NOT NULL,
     username VARCHAR(64) NOT NULL UNIQUE,
     email VARCHAR(255) NOT NULL UNIQUE,
+    "passwordHash" TEXT,
     "externalAuthProvider" VARCHAR(100) NOT NULL,
     "notificationsEnabled" BOOLEAN NOT NULL DEFAULT FALSE,
     type VARCHAR(50) NOT NULL -- Corresponds to UserType

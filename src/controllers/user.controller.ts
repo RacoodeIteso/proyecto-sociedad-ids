@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { SupabaseClient } from "@supabase/supabase-js";
+import { type NextRequest, NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { UserService } from "../services/user.service";
 import { UserType } from "../types/enums";
 import {
@@ -11,27 +11,22 @@ import {
 
 export class UserController {
   static async getProfile(db: SupabaseClient, userId: string) {
-    const { data, error } = await db
-      .from("User")
-      .select(
-        "id, name, username, email, type, seed, notificationsEnabled"
-      )
-      .eq("id", userId)
-      .single();
+    const result = await UserService.findById(db, userId);
 
-    if (error) return databaseError(error, "Could not fetch user profile.");
-    if (!data) return notFound("User not found.");
+    if (result.error)
+      return databaseError(result.error, "Could not fetch user profile.");
+    if (!result.data) return notFound("User not found.");
 
     return NextResponse.json({
       success: true,
       data: {
-        id: data.id,
-        name: data.name,
-        username: data.username,
-        email: data.email,
-        role: data.type,
-        seed: data.seed,
-        notificationsEnabled: data.notificationsEnabled,
+        id: result.data.id,
+        name: result.data.name,
+        username: result.data.username,
+        email: result.data.email,
+        role: result.data.type,
+        seed: result.data.seed,
+        notificationsEnabled: result.data.notificationsEnabled,
       },
     });
   }

@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import { NotificationInput } from "../types/crud.types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { NotificationInput } from "../types/crud.types";
 import { NotificationRepository } from "../repositories/notification.repository";
 
 export class NotificationService {
@@ -69,16 +69,6 @@ export class NotificationService {
     return NotificationRepository.findUnreadByRecipient(
       db,
       recipientId
-    );
-  }
-
-  static async markAsRead(
-    db: SupabaseClient,
-    notificationId: string
-  ) {
-    return NotificationRepository.markAsRead(
-      db,
-      notificationId
     );
   }
 }

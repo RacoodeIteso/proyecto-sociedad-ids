@@ -1,6 +1,9 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { withDatabase } from "../../../middlewares/database.middleware";
-import { withAdministrator, withAuthenticatedUser } from "../route.helpers";
+import {
+  withAdministrator,
+  withAuthenticatedUser,
+} from "../route.helpers";
 import { NotificationController } from "../../../controllers/notification.controller";
 
 export const POST = withDatabase(
@@ -10,7 +13,7 @@ export const POST = withDatabase(
 );
 
 export const GET = withDatabase(
-  withAuthenticatedUser((request, db) =>
-    NotificationController.displayInSystem(request, db)
+  withAuthenticatedUser((_request, db, user) =>
+    NotificationController.displayInSystem(db, String(user.id))
   )
 );

@@ -7,7 +7,7 @@ import {
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import type { StorageProvider } from '../factories/storage.factory'
-import type { FileObject } from '../models/FileObject'
+import type { FileObject } from '../types/file.types'
 import { Logger } from '../logger/logger'
 
 const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID!
@@ -40,7 +40,7 @@ export class R2StorageProvider implements StorageProvider {
         try {
             return await getSignedUrl(this.client, command, { expiresIn: 3600 })
         } catch (error) {
-            Logger.error('Error generating signed URL: ' + error)
+            Logger.error(`Error generating signed URL: ${error}`)
             throw error
         }
     }
@@ -54,7 +54,7 @@ export class R2StorageProvider implements StorageProvider {
         try {
             return await getSignedUrl(this.client, command, { expiresIn: 3600 })
         } catch (error) {
-            Logger.error('Error generating signed URL: ' + error)
+            Logger.error(`Error generating signed URL: ${error}`)
             throw error
         }
     }
@@ -69,7 +69,7 @@ export class R2StorageProvider implements StorageProvider {
             const response = await this.client.send(command)
             return response.Contents || []
         } catch (error) {
-            Logger.error('Error listing files: ' + error)
+            Logger.error(`Error listing files: ${error}`)
             throw error
         }
     }
@@ -83,7 +83,7 @@ export class R2StorageProvider implements StorageProvider {
         try {
             await this.client.send(command)
         } catch (error) {
-            Logger.error('Error deleting file: ' + error)
+            Logger.error(`Error deleting file: ${error}`)
             throw error
         }
     }

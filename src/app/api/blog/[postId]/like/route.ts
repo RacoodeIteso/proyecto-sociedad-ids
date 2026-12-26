@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { withDatabase } from "../../../../../middlewares/database.middleware";
 import { withAuthenticatedUser } from "../../../route.helpers";
 import { LikeController } from "../../../../../controllers/like.controller";
@@ -14,7 +14,7 @@ export async function POST(
   const { postId } = await context.params;
 
   return withDatabase(
-    withAuthenticatedUser((currentRequest, db, user) =>
+    withAuthenticatedUser((_currentRequest, db, user) =>
       LikeController.likeBlog(
         db,
         String(user.id),
@@ -31,7 +31,7 @@ export async function DELETE(
   const { postId } = await context.params;
 
   return withDatabase(
-    withAuthenticatedUser((currentRequest, db, user) =>
+    withAuthenticatedUser((_currentRequest, db, user) =>
       LikeController.unlikeBlog(
         db,
         String(user.id),

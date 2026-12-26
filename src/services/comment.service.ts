@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import {
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
   CommentInput,
   CommentUpdateInput,
 } from "../types/crud.types";
@@ -50,6 +50,13 @@ export class CommentService {
     return CommentRepository.findByForum(db, forumId);
   }
 
+  static async findById(
+    db: SupabaseClient,
+    commentId: string
+  ) {
+    return CommentRepository.findById(db, commentId);
+  }
+
   static async hideComment(
     db: SupabaseClient,
     commentId: string
@@ -88,7 +95,10 @@ export class CommentService {
     db: SupabaseClient,
     commentId: string
   ) {
-    return CommentRepository.delete(db, commentId);
+    // Soft delete: comments are hidden, never removed from the database.
+    return CommentRepository.update(db, commentId, {
+      isHiddenByAuthor: true,
+    });
   }
 
   static async update(

@@ -1,4 +1,4 @@
-import { SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -91,6 +91,31 @@ export class LikeRepository {
       .eq("commentId", commentId)
       .select("id")
       .maybeSingle();
+  }
+
+  static async findCommentLike(
+    db: SupabaseClient,
+    userId: string,
+    commentId: string
+  ) {
+    return db
+      .from("Like")
+      .select("id")
+      .eq("userId", userId)
+      .eq("commentId", commentId)
+      .maybeSingle();
+  }
+
+  static async findLikedCommentIds(
+    db: SupabaseClient,
+    userId: string,
+    commentIds: string[]
+  ) {
+    return db
+      .from("Like")
+      .select("commentId")
+      .eq("userId", userId)
+      .in("commentId", commentIds);
   }
 
   static async findLikedBlogs(

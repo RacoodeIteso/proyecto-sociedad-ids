@@ -1,0 +1,10 @@
+# ast-grep configuration: structural rules that catch AI-generated code smells.
+# Run with `npm run lint:slop`.
+ruleDirs:
+  - rules/ai-slop
+# One grammar covers .ts, .js and JSX so each rule is defined once.
+languageGlobs:
+  Tsx:
+    - "**/*.ts"
+    - "**/*.js"
+    - "**/*.jsx"

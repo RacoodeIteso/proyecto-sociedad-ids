@@ -12,6 +12,11 @@
 
 # testing
 /coverage
+/reports
+/.stryker-tmp
+
+# generated knowledge graph (rebuild before each commit, never merged)
+/graphify-out
 
 # next.js
 /.next/
@@ -44,3 +49,5 @@ next-env.d.ts
 # agents
 .agents/
 .hermes/
+test-results
+playwright-report/

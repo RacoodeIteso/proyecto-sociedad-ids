@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { SupabaseClient } from "@supabase/supabase-js";
+import { type NextRequest, NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { NotificationService } from "../services/notification.service";
 import {
   badRequest,
@@ -28,9 +28,7 @@ export class NotificationController {
     return NextResponse.json({ success: true, data: result.data }, { status: 201 });
   }
 
-  static async displayInSystem(request: NextRequest, db: SupabaseClient) {
-    const userId = request.nextUrl.searchParams.get("userId");
-    if (!userId) return badRequest("userId is required.");
+  static async displayInSystem(db: SupabaseClient, userId: string) {
     const result = await NotificationService.displayInSystem(db, userId);
     if (result.error) return databaseError(result.error, "Could not find notifications.");
     return NextResponse.json({ success: true, data: result.data });

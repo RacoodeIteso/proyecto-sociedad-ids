@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import {
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
   CommentInput,
   CommentUpdateInput,
 } from "../types/crud.types";
@@ -52,15 +52,5 @@ export class CommentRepository {
       .eq("id", commentId)
       .select()
       .single();
-  }
-
-  static async delete(
-    db: SupabaseClient,
-    commentId: string
-  ) {
-    return db
-      .from("Comment")
-      .delete()
-      .eq("id", commentId);
   }
 }

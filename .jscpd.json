@@ -1,0 +1,21 @@
+{
+  "minTokens": 50,
+  "threshold": 5,
+  "reporters": ["console", "json"],
+  "output": "coverage/jscpd",
+  "absolute": true,
+  "gitignore": true,
+  "ignore": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/coverage/**",
+    "**/out/**",
+    "**/build/**",
+    "**/public/**",
+    "**/.vercel/**",
+    "**/.stryker-tmp/**",
+    "**/postman/**",
+    "**/*.test.*",
+    "tests/performance/**"
+  ]
+}

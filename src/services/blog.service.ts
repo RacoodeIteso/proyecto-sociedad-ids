@@ -1,5 +1,5 @@
-import { SupabaseClient } from "@supabase/supabase-js";
-import {
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
   BlogInput,
   BlogUpdateInput,
 } from "../types/crud.types";
@@ -9,11 +9,12 @@ import {
   type BlogRepositoryPort,
 } from "../repositories/blog.repository";
 import { CalendarRepository } from "../repositories/calendar.repository";
-import { MAX_IMAGES_PER_PUBLICATION } from "../middlewares/media.middleware";
+import { MAX_IMAGES_PER_PUBLICATION } from "../constants";
 
 export class BlogService {
   static repository: BlogRepositoryPort = BlogRepository;
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy function, split it before adding features
   static async publishPost(
     db: SupabaseClient,
     input: BlogInput
@@ -138,22 +139,12 @@ export class BlogService {
     );
   }
 
-  static async publish(
-    db: SupabaseClient,
-    blogId: string
-  ) {
-    return BlogService.repository.setVisibility(
-      db,
-      blogId,
-      true
-    );
-  }
-
   static async deletePost(
     db: SupabaseClient,
     blogId: string
   ) {
-    return BlogService.repository.delete(db, blogId);
+    // Soft delete: content is hidden, never removed from the database.
+    return BlogService.repository.setVisibility(db, blogId, false);
   }
 
     static async registerView(
